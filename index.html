@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chahat Aneja | Creative Head & Knitwear Specialist Portfolio</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Tailwind Configuration & Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            taupe: {
+              canvas: '#B7A28B',
+              deep: '#A38C74',
+              light: '#C8B6A2'
+            },
+            cream: {
+              surface: '#EFE4D4',
+              ivory: '#F6EDE0',
+              warm: '#E5D5C0'
+            },
+            oxblood: {
+              DEFAULT: '#521216',
+              dark: '#3B0B0E',
+              light: '#6D1A1F',
+              muted: '#C9B3A3'
+            },
+            espresso: '#231213'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          borderRadius: {
+            'bento': '28px',
+            'bento-lg': '34px',
+            'pill': '9999px'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base Palette & Reset */
+    :root {
+      --bg-canvas: #B7A28B;
+      --bg-cream: #EFE4D4;
+      --bg-oxblood: #521216;
+      --ink-dark: #231213;
+      --ink-ivory: #F6EDE0;
+      --ink-muted: #C9B3A3;
+      --border-subtle: rgba(82, 18, 22, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-canvas);
+      color: var(--ink-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Ambient Kinetic Textile Canvas */
+    #textile-bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    /* Bento Card Styling & Tactile Micro-interactions */
+    .bento-card {
+      background-color: var(--bg-cream);
+      border-radius: 28px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 14px 36px -12px rgba(35, 18, 19, 0.12);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 44px -12px rgba(82, 18, 22, 0.2);
+      border-color: rgba(82, 18, 22, 0.35);
+    }
+
+    .bento-oxblood {
+      background-color: var(--bg-oxblood);
+      color: var(--ink-ivory);
+      border-radius: 28px;
+      border: 1px solid rgba(246, 237, 224, 0.12);
+      box-shadow: 0 18px 40px -10px rgba(35, 18, 19, 0.28);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bento-oxblood:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 48px -10px rgba(35, 18, 19, 0.38);
+    }
+
+    /* Reference Image Thick 12px Oxblood Framed Bento */
+    .bento-framed-oxblood {
+      background-color: var(--bg-cream);
+      border: 12px solid var(--bg-oxblood);
+      border-radius: 32px;
+      box-shadow: 0 18px 40px -12px rgba(35, 18, 19, 0.25);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bento-framed-oxblood:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(24px) scale(0.985);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Phase 2 Asset Placeholder Dropzones */
+    .asset-slot {
+      position: relative;
+      background-image: 
+        linear-gradient(45deg, rgba(82, 18, 22, 0.04) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(82, 18, 22, 0.04) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(82, 18, 22, 0.04) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(82, 18, 22, 0.04) 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+      border: 1.5px dashed rgba(82, 18, 22, 0.32);
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+
+    .asset-slot.dark-slot {
+      background-image: 
+        linear-gradient(45deg, rgba(246, 237, 224, 0.05) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(246, 237, 224, 0.05) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(246, 237, 224, 0.05) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(246, 237, 224, 0.05) 75%);
+      border-color: rgba(246, 237, 224, 0.3);
+    }
+
+    body.phase2-edit-mode .asset-slot {
+      cursor: pointer;
+      border-style: solid;
+      border-width: 2px;
+      border-color: #521216;
+      box-shadow: inset 0 0 0 3px rgba(82, 18, 22, 0.12);
+    }
+
+    body.phase2-edit-mode .asset-slot:hover {
+      background-color: rgba(82, 18, 22, 0.08);
+    }
+
+    /* Hide scrollbar for horizontal pill nav on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #B7A28B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #521216;
+      border-radius: 9999px;
+    }
+
+    /* Marquee Ribbon Animation */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-oxblood selection:text-cream-ivory">
+
+  <!-- Ambient Kinetic Weave & Scroll-Parallax Canvas -->
+  <canvas id="textile-bg-canvas"></canvas>
+
+  <!-- Toast Notification Banner (No alert() used) -->
+  <div id="toast-banner" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-oxblood text-cream-ivory px-5 py-3.5 rounded-pill shadow-2xl border border-cream-ivory/20 flex items-center gap-3 text-sm font-medium">
+      <span class="w-2.5 h-2.5 rounded-full bg-cream-ivory animate-pulse"></span>
+      <span id="toast-message">Action completed</span>
+    </div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div class="relative z-10 max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-20">
+
+    <!-- TOP FLOATING PILL NAVIGATION BAR (Inspired directly by Reference Image) -->
+    <header class="sticky top-4 z-40 mb-7">
+      <nav aria-label="Primary Portfolio Navigation" class="bg-oxblood text-cream-ivory rounded-pill px-3 sm:px-4 py-2.5 shadow-[0_14px_34px_rgba(35,18,19,0.28)] border border-cream-ivory/15 flex items-center justify-between gap-2">
+        
+        <!-- Left Circular Home Button -->
+        <button onclick="navigateTo('overview')" title="Portfolio Overview" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-cream-ivory/45 flex items-center justify-center shrink-0 hover:bg-cream-ivory hover:text-oxblood transition-colors duration-200 focus:outline-none">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z" />
+          </svg>
+        </button>
+
+        <!-- Center Category Links (Two-line editorial sub-label style matching reference image) -->
+        <div class="flex items-center gap-1 sm:gap-2 md:gap-5 overflow-x-auto no-scrollbar py-0.5 px-1">
+          <button data-nav="overview" onclick="navigateTo('overview')" class="nav-pill-item group px-3 py-1.5 rounded-pill text-left transition-all shrink-0 bg-cream-ivory/15">
+            <div class="text-xs sm:text-sm font-bold leading-tight text-cream-ivory">Chahat Aneja</div>
+            <div class="text-[10px] sm:text-[11px] font-mono text-oxblood-muted leading-tight">Overview & Index</div>
+          </button>
+
+          <button data-nav="streetwear" onclick="navigateTo('streetwear')" class="nav-pill-item group px-3 py-1.5 rounded-pill text-left transition-all shrink-0 hover:bg-cream-ivory/10">
+            <div class="text-xs sm:text-sm font-bold leading-tight text-cream-ivory">01. Streetwear</div>
+            <div class="text-[10px] sm:text-[11px] font-mono text-oxblood-muted leading-tight">DZ Commune • Ware11</div>
+          </button>
+
+          <button data-nav="contemporary" onclick="navigateTo('contemporary')" class="nav-pill-item group px-3 py-1.5 rounded-pill text-left transition-all shrink-0 hover:bg-cream-ivory/10">
+            <div class="text-xs sm:text-sm font-bold leading-tight text-cream-ivory">02. Contemporary</div>
+            <div class="text-[10px] sm:text-[11px] font-mono text-oxblood-muted leading-tight">Agam • Lyle & Scott</div>
+          </button>
+
+          <button data-nav="merchandise" onclick="navigateTo('merchandise')" class="nav-pill-item group px-3 py-1.5 rounded-pill text-left transition-all shrink-0 hover:bg-cream-ivory/10">
+            <div class="text-xs sm:text-sm font-bold leading-tight text-cream-ivory">03. Merchandise</div>
+            <div class="text-[10px] sm:text-[11px] font-mono text-oxblood-muted leading-tight">Team Lekka Tee</div>
+          </button>
+
+          <button data-nav="cv-specs" onclick="navigateTo('cv-specs')" class="nav-pill-item group px-3 py-1.5 rounded-pill text-left transition-all shrink-0 hover:bg-cream-ivory/10">
+            <div class="text-xs sm:text-sm font-bold leading-tight text-cream-ivory">CV & Tech Vault</div>
+            <div class="text-[10px] sm:text-[11px] font-mono text-oxblood-muted leading-tight">NIFT • Metrics • PDF</div>
+          </button>
+        </div>
+
+        <!-- Right Search / Quick Spec Index Trigger -->
+        <button onclick="openSearchModal()" title="Quick Search Collections, GSM & Tech Specs" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shrink-0 hover:bg-cream-ivory/15 text-cream-ivory transition-colors duration-200 focus:outline-none">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- =====================================================================
+         VIEW 0: OVERVIEW / HOME (Default View)
+    ====================================================================== -->
+    <main id="view-overview" class="portfolio-view space-y-6">
+
+      <!-- HERO BENTO CARD (Mirrors top large cream bento card from reference image) -->
+      <section class="bento-card p-4 sm:p-6 md:p-7 reveal-item">
+        <!-- Main Hero Showcase Frame -->
+        <div class="asset-slot relative w-full h-[360px] sm:h-[460px] md:h-[520px] rounded-[22px] bg-cream-warm flex flex-col justify-between p-4 sm:p-6" data-slot-name="Hero Editorial Campaign Banner (16:9)">
+          
+          <!-- Top Status Pill Inside Frame -->
+          <div class="flex flex-wrap items-center justify-between gap-2 z-10">
+            <span class="bg-cream-surface/90 backdrop-blur-md text-espresso font-mono text-[11px] uppercase tracking-wider px-3.5 py-1.5 rounded-pill border border-oxblood/20 font-medium">
+              ARCHIVE 2024 to 2026 • STREETWEAR & LUXURY KNITWEAR
+            </span>
+            <span class="bg-oxblood text-cream-ivory font-mono text-[11px] px-3.5 py-1.5 rounded-pill shadow-md">
+              OPEN TO CREATIVE DIRECTION & SENIOR DESIGN ROLES
+            </span>
+          </div>
+
+          <!-- Center Phase 2 Hero Visual Prompt -->
+          <div class="my-auto text-center max-w-lg mx-auto px-4 z-10 pointer-events-none">
+            <span class="font-mono text-xs uppercase tracking-widest text-oxblood font-semibold">[ PHASE 2 ASSET SLOT 01 ]</span>
+            <p class="text-base sm:text-lg font-bold text-espresso mt-1">Primary Editorial Campaign / Runway Lookbook Hero</p>
+            <p class="text-xs sm:text-sm text-espresso/75 mt-1">Recommended: High-contrast architectural streetwear or luxury knitwear campaign shot (16:9)</p>
+          </div>
+
+          <!-- Bottom Inset Cards Inside Hero Frame -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-3 z-10">
+            <!-- Left Inset Swatch Card -->
+            <div class="asset-slot dark-slot w-full sm:w-48 h-24 sm:h-28 rounded-2xl bg-oxblood text-cream-ivory flex flex-col justify-between shadow-lg relative" data-slot-name="Hero Textile Swatch Inset">
+              <span class="font-mono text-[9px] uppercase tracking-wider text-oxblood-muted p-3 pb-0 z-10">[ SWATCH / FIT ]</span>
+              <div class="mt-auto px-3 py-2 bg-oxblood/85 backdrop-blur-sm border-t border-cream-ivory/15 z-10">
+                <span class="block text-[10px] font-semibold leading-tight text-cream-ivory">Organic Cotton &amp; Linen Blend Pointelle</span>
+              </div>
+            </div>
+
+            <!-- Right Inset Designer Badge Pill -->
+            <div class="bg-oxblood text-cream-ivory rounded-2xl p-3 sm:px-4 sm:py-3 flex items-center gap-3 shadow-xl border border-cream-ivory/15 sm:max-w-xs">
+              <div class="w-11 h-11 rounded-xl bg-cream-surface text-oxblood font-extrabold text-sm flex items-center justify-center shrink-0">
+                CA
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-cream-ivory truncate">Chahat Aneja</div>
+                <div class="text-[11px] font-mono text-oxblood-muted truncate">NIFT Graduate • Creative Head &amp; Knitwear Specialist</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Row Inside Hero Bento: 3 Circular Swatch/Detail Badges + Editorial Bio -->
+        <div class="mt-6 pt-2 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- 3 Circular Thumbnails -->
+          <div class="lg:col-span-5 flex items-center justify-center sm:justify-start gap-3 sm:gap-4">
+            <button onclick="navigateTo('streetwear')" title="Explore Streetwear" class="asset-slot w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-oxblood text-cream-ivory flex flex-col items-center justify-center p-2 text-center shadow-md hover:scale-105 transition-transform shrink-0" data-slot-name="Circular Badge 1: Streetwear">
+              <span class="font-mono text-[9px] text-oxblood-muted">01</span>
+              <span class="text-[11px] font-bold leading-tight">Streetwear</span>
+            </button>
+            <button onclick="navigateTo('contemporary')" title="Explore Contemporary" class="asset-slot w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-cream-warm text-espresso flex flex-col items-center justify-center p-2 text-center shadow-md hover:scale-105 transition-transform shrink-0" data-slot-name="Circular Badge 2: Contemporary">
+              <span class="font-mono text-[9px] text-oxblood">02</span>
+              <span class="text-[11px] font-bold leading-tight">Knitwear</span>
+            </button>
+            <button onclick="navigateTo('merchandise')" title="Explore Merchandise" class="asset-slot w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-espresso text-cream-ivory flex flex-col items-center justify-center p-2 text-center shadow-md hover:scale-105 transition-transform shrink-0" data-slot-name="Circular Badge 3: Merchandise">
+              <span class="font-mono text-[9px] text-oxblood-muted">03</span>
+              <span class="text-[11px] font-bold leading-tight">Merch</span>
+            </button>
+          </div>
+
+          <!-- Editorial Designer Introduction & Slow-Craft Studio Note -->
+          <div class="lg:col-span-7 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-espresso">Chahat Aneja</h1>
+              <span class="font-mono text-xs px-3 py-1 rounded-pill bg-oxblood/10 text-oxblood font-semibold">Co-Creative Product Lead @ House of Agam</span>
+            </div>
+            <p class="text-sm sm:text-[15px] leading-relaxed text-espresso/85">
+              A NIFT graduate, creative head, and knitwear specialist bridging architectural streetwear silhouettes with luxury textile engineering. Experienced in directing multi-category collections from natural yarn R&amp;D (Suvin cotton, Lyocell, Linen, bamboo, and hemp) and multi-brand fit studies to production-ready collections, measurements, and commercial drops for Indian Tier-1 and global fashion markets.
+            </p>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-pill bg-cream-warm/90 border border-oxblood/20 text-[11px] font-mono text-espresso/85">
+              <span class="text-oxblood font-bold">⚠ SLOW-CRAFT STUDIO NOTE:</span>
+              <span>Deliberate, detail-obsessed design process. Built for thoughtful luxury &amp; craft houses, not fast-fashion turnaround.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SPLIT BENTO ROW (Left Moving Collection Cover Showcase + Right Dark Oxblood Profile/Metrics Card) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal-item">
+        
+        <!-- Left Bento Card: Auto-Cycling Collection Covers Showcase (5 cols) -->
+        <div class="lg:col-span-5 bento-card p-4 sm:p-5 flex flex-col justify-between">
+          <div class="relative w-full h-[380px] sm:h-[440px] rounded-[22px] bg-cream-warm overflow-hidden select-none">
+            <div id="overview-covers-track" class="flex w-full h-full transition-transform duration-500 ease-out">
+              
+              <!-- Cover 1: DZ Commune -->
+              <div class="asset-slot w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-warm" data-slot-name="Overview Cover 01: DZ Commune">
+                <div class="w-full flex items-center justify-between">
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold">01 / 05 • STREETWEAR</span>
+                  <span class="font-mono text-[10px] text-espresso/75 font-semibold">COVER 01</span>
+                </div>
+                <div class="my-auto">
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-oxblood font-semibold">[ PHASE 2 COVER 01 ]</span>
+                  <h2 class="text-xl font-extrabold text-espresso mt-1">DZ Commune</h2>
+                  <p class="text-xs text-espresso/75 mt-1 max-w-xs mx-auto">Extraterrestrial Perspective Collection Extension Cover Image</p>
+                </div>
+                <span class="font-mono text-[10px] text-oxblood font-semibold">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
+              </div>
+
+              <!-- Cover 2: Ware11 -->
+              <div class="asset-slot w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-surface" data-slot-name="Overview Cover 02: Ware11">
+                <div class="w-full flex items-center justify-between">
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold">02 / 05 • STREETWEAR</span>
+                  <span class="font-mono text-[10px] text-espresso/75 font-semibold">COVER 02</span>
+                </div>
+                <div class="my-auto">
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-oxblood font-semibold">[ PHASE 2 COVER 02 ]</span>
+                  <h2 class="text-xl font-extrabold text-espresso mt-1">Ware11</h2>
+                  <p class="text-xs text-espresso/75 mt-1 max-w-xs mx-auto">Formula 1 5-Driver Tee Capsule Cover Image</p>
+                </div>
+                <span class="font-mono text-[10px] text-oxblood font-semibold">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
+              </div>
+
+              <!-- Cover 3: House of Agam -->
+              <div class="asset-slot w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-warm" data-slot-name="Overview Cover 03: House of Agam">
+                <div class="w-full flex items-center justify-between">
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold">03 / 05 • CONTEMPORARY</span>
+                  <span class="font-mono text-[10px] text-espresso/75 font-semibold">COVER 03</span>
+                </div>
+                <div class="my-auto">
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-oxblood font-semibold">[ PHASE 2 COVER 03 ]</span>
+                  <h2 class="text-xl font-extrabold text-espresso mt-1">House of Agam</h2>
+                  <p class="text-xs text-espresso/75 mt-1 max-w-xs mx-auto">Karu, Olai &amp; Neelakurinji Collections Cover Image</p>
+                </div>
+                <span class="font-mono text-[10px] text-oxblood font-semibold">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
+              </div>
+
+              <!-- Cover 4: Lyle & Scott -->
+              <div class="asset-slot w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-surface" data-slot-name="Overview Cover 04: Lyle & Scott">
+                <div class="w-full flex items-center justify-between">
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold">04 / 05 • CONTEMPORARY</span>
+                  <span class="font-mono text-[10px] text-espresso/75 font-semibold">COVER 04</span>
+                </div>
+                <div class="my-auto">
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-oxblood font-semibold">[ PHASE 2 COVER 04 ]</span>
+                  <h2 class="text-xl font-extrabold text-espresso mt-1">Lyle &amp; Scott</h2>
+                  <p class="text-xs text-espresso/75 mt-1 max-w-xs mx-auto">Brother &amp; Me + 5 Elements of Life Cover Image</p>
+                </div>
+                <span class="font-mono text-[10px] text-oxblood font-semibold">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
+              </div>
+
+              <!-- Cover 5: Lekka -->
+              <div class="asset-slot w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-warm" data-slot-name="Overview Cover 05: Lekka">
+                <div class="w-full flex items-center justify-between">
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold">05 / 05 • MERCHANDISE</span>
+                  <span class="font-mono text-[10px] text-espresso/75 font-semibold">COVER 05</span>
+                </div>
+                <div class="my-auto">
+                  <span class="font-mono text-[11px] uppercase tracking-widest text-oxblood font-semibold">[ PHASE 2 COVER 05 ]</span>
+                  <h2 class="text-xl font-extrabold text-espresso mt-1">Lekka</h2>
+                  <p class="text-xs text-espresso/75 mt-1 max-w-xs mx-auto">Team Lekka Brand Identity Tee Cover Image</p>
+                </div>
+                <span class="font-mono text-[10px] text-oxblood font-semibold">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
+              </div>
+            </div>
+
+            <!-- Prev / Next Navigation Buttons -->
+            <button type="button" onclick="moveOverviewCover(-1)" aria-label="Previous collection cover" class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-cream-surface/90 text-espresso border border-oxblood/20 shadow-md flex items-center justify-center hover:bg-oxblood hover:text-cream-ivory transition text-sm font-bold z-10">‹</button>
+            <button type="button" onclick="moveOverviewCover(1)" aria-label="Next collection cover" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-cream-surface/90 text-espresso border border-oxblood/20 shadow-md flex items-center justify-center hover:bg-oxblood hover:text-cream-ivory transition text-sm font-bold z-10">›</button>
+          </div>
+
+          <!-- Bottom Status Bar & Cover Dots -->
+          <div class="mt-4 px-1 flex items-center justify-between text-xs font-mono text-espresso/80">
+            <span id="overview-cover-label" class="font-semibold text-oxblood">01. DZ COMMUNE</span>
+            <div id="overview-cover-dots" class="flex items-center gap-1.5">
+              <button type="button" onclick="goToOverviewCover(0)" class="w-4 h-1.5 rounded-full bg-oxblood transition-all"></button>
+              <button type="button" onclick="goToOverviewCover(1)" class="w-1.5 h-1.5 rounded-full bg-oxblood/30 transition-all"></button>
+              <button type="button" onclick="goToOverviewCover(2)" class="w-1.5 h-1.5 rounded-full bg-oxblood/30 transition-all"></button>
+              <button type="button" onclick="goToOverviewCover(3)" class="w-1.5 h-1.5 rounded-full bg-oxblood/30 transition-all"></button>
+              <button type="button" onclick="goToOverviewCover(4)" class="w-1.5 h-1.5 rounded-full bg-oxblood/30 transition-all"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Bento Card: Deep Oxblood Card with Cream Inner Panel & Quantifiable Metrics (Mirrors Reference Profile Card) (7 cols) -->
+        <div class="lg:col-span-7 bento-oxblood p-5 sm:p-7 flex flex-col justify-between">
+          
+          <!-- Inner Cream Panel -->
+          <div class="bg-cream-surface text-espresso rounded-[22px] p-5 sm:p-7 shadow-inner">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-espresso">Chahat Aneja</h2>
+                <p class="text-sm font-semibold text-oxblood mt-0.5">14+ Engineered Styles <span class="text-espresso/60 font-normal">• Luxury Streetwear & Contemporary</span></p>
+              </div>
+              <a href="https://chahataneja2003-maker.github.io/Chahat-fashion-portfolio/" target="_blank" rel="noopener noreferrer" class="font-mono text-[11px] uppercase px-3 py-1 rounded-pill bg-oxblood text-cream-ivory font-medium hover:bg-oxblood-dark transition inline-flex items-center gap-1">
+                <span>VERIFIED CV</span>
+                <span>↗</span>
+              </a>
+            </div>
+
+            <!-- Handle & Status Row (Styled after reference image's lock/handle row) -->
+            <div class="mt-4 pt-3.5 border-t border-oxblood/15 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2 text-sm font-bold text-espresso">
+                <svg class="w-4 h-4 text-oxblood" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+                <span>chahat.studio</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-oxblood"></span>
+                <span class="font-mono text-xs font-normal text-espresso/75">House of Agam • NIFT</span>
+              </div>
+              <div class="flex items-center gap-2 text-oxblood">
+                <button onclick="navigateTo('cv-specs')" class="p-1.5 rounded-lg hover:bg-oxblood/10 transition" title="View Tech Pack Vault">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </button>
+                <button onclick="togglePhase2Mode()" class="p-1.5 rounded-lg hover:bg-oxblood/10 transition" title="Toggle Phase 2 Asset Upload Mode">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quantifiable Numbers Row (Scroll-triggered count-up animation) -->
+            <div id="overview-metrics-grid" class="mt-5 grid grid-cols-3 gap-3 sm:gap-5 pt-2">
+              <div class="bg-cream-warm/70 rounded-2xl p-3 sm:p-4 border border-oxblood/10">
+                <div class="text-xl sm:text-2xl font-extrabold text-espresso">
+                  <span class="metric-counter" data-target="53" data-suffix="+">0+</span>
+                </div>
+                <div class="text-xs font-medium text-espresso/75 mt-0.5">Silhouettes Directed</div>
+              </div>
+              <div class="bg-cream-warm/70 rounded-2xl p-3 sm:p-4 border border-oxblood/10">
+                <div class="text-xl sm:text-2xl font-extrabold text-espresso">
+                  <span class="metric-counter" data-target="21" data-suffix="+">0+</span>
+                </div>
+                <div class="text-xs font-medium text-espresso/75 mt-0.5">Global Brand Fit Studies</div>
+              </div>
+              <div class="bg-cream-warm/70 rounded-2xl p-3 sm:p-4 border border-oxblood/10">
+                <div class="text-xl sm:text-2xl font-extrabold text-espresso">
+                  <span class="metric-counter" data-target="8" data-suffix="+">0+</span>
+                </div>
+                <div class="text-xs font-medium text-espresso/75 mt-0.5">Collections Across All Categories &amp; Seasons</div>
+              </div>
+            </div>
+
+            <!-- Core Target Brands Alignment Note -->
+            <p class="mt-4 text-xs sm:text-sm text-espresso/80 leading-relaxed">
+              Engineered for high-craft streetwear & contemporary houses (<strong class="text-oxblood">DZ Commune</strong>, <strong class="text-oxblood">House of Agam</strong>, <strong class="text-oxblood">Lyle & Scott</strong>): end-to-end ownership from yarn selection and flat-knit gauge programming to vendor costing and Tier-1 retail drops.
+            </p>
+          </div>
+
+          <!-- Bottom Twin Cream Pill Buttons inside Oxblood Card (Exact match to "Edit profile" / "Share profile" buttons) -->
+          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <a href="https://chahataneja2003-maker.github.io/Chahat-fashion-portfolio/" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 rounded-pill bg-cream-surface text-espresso font-bold text-sm hover:bg-cream-ivory transition shadow-md flex items-center justify-center gap-2">
+              <span>Inspect CV</span>
+              <svg class="w-4 h-4 text-oxblood" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <button onclick="copyPortfolioUrl()" class="w-full py-3.5 px-5 rounded-pill bg-cream-surface text-espresso font-bold text-sm hover:bg-cream-ivory transition shadow-md flex items-center justify-center gap-2">
+              <span>Share Portfolio Link</span>
+              <svg class="w-4 h-4 text-oxblood" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ANIMATED EDITORIAL TICKER RIBBON -->
+      <div class="bento-oxblood py-3.5 px-4 overflow-hidden reveal-item">
+        <div class="animate-marquee flex items-center gap-8 font-mono text-xs sm:text-sm tracking-wider uppercase text-cream-ivory">
+          <span>✦ SUVIN COTTON, LYOCELL, BAMBOO & HEMP R&D</span>
+          <span class="text-oxblood-muted">•</span>
+          <span>✦ HEAVYWEIGHT KNITWEAR & GRAPHIC STORYTELLING</span>
+          <span class="text-oxblood-muted">•</span>
+          <span>✦ 21+ GLOBAL BRAND FIT STUDIES</span>
+          <span class="text-oxblood-muted">•</span>
+          <span>✦ CIRCULAR & FLAT-BED KNITWEAR ENGINEERING</span>
+          <span class="text-oxblood-muted">•</span>
+          <span>✦ CREATIVE DIRECTION • YARN R&D • VENDOR COSTING</span>
+          <span class="text-oxblood-muted">•</span>
+          <span>✦ SUVIN COTTON, LYOCELL, BAMBOO & HEMP R&D</span>
+          <span class="text-oxblood-muted">•</span>
+          <span>✦ HEAVYWEIGHT KNITWEAR & GRAPHIC STORYTELLING</span>
+          <span class="text-oxblood-muted">•</span>
+          <span>✦ 21+ GLOBAL BRAND FIT STUDIES</span>
+          <span class="text-oxblood-muted">•</span>
+          <span>✦ CIRCULAR & FLAT-BED KNITWEAR ENGINEERING</span>
+          <span class="text-oxblood-muted">•</span>
+          <span>✦ CREATIVE DIRECTION • YARN R&D • VENDOR COSTING</span>
+        </div>
+      </div>
+
+      <!-- PORTFOLIO DIRECTORY: 3 DEDICATED CATEGORY PORTALS -->
+      <section class="space-y-4 reveal-item">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-oxblood font-bold">CURATED ARCHIVE ARCHITECTURE</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso tracking-tight">Explore Design Categories</h2>
+          </div>
+          <p class="text-xs sm:text-sm text-espresso/80 font-medium">Select a division to inspect full capsule lookbooks, GSM specs & CAD sheets</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          
+          <!-- Category 01: Streetwear -->
+          <article onclick="navigateTo('streetwear')" class="bento-card p-5 cursor-pointer group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">CATEGORY 01</span>
+                <span class="font-mono text-xs text-espresso/70">2 CAPSULES • 6 TEES</span>
+              </div>
+              <div class="asset-slot h-48 rounded-[20px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center" data-slot-name="Streetwear Category Cover">
+                <span class="font-mono text-[10px] text-oxblood font-semibold">[ STREETWEAR COVER ]</span>
+                <span class="text-xs font-bold text-espresso mt-1">DZ Commune & Ware11 5-Driver F1</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-espresso group-hover:text-oxblood transition-colors">Streetwear</h3>
+              <p class="text-xs sm:text-sm text-espresso/80 mt-1.5 leading-relaxed">
+                Narrative-led graphic jersey & drop-shoulder blocks. Includes <strong>DZ Commune</strong> extraterrestrial concept tee & <strong>Ware11</strong> 5-driver F1 capsule.
+              </p>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-oxblood/15 flex items-center justify-between text-xs font-bold text-oxblood">
+              <span>Open Streetwear Page</span>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </article>
+
+          <!-- Category 02: Contemporary (Thick Oxblood Frame Card matching reference bottom-right card) -->
+          <article onclick="navigateTo('contemporary')" class="bento-framed-oxblood p-5 cursor-pointer group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">CATEGORY 02</span>
+                <span class="font-mono text-xs text-espresso/70">4 COLLECTIONS • 60+ SKUs</span>
+              </div>
+              <div class="asset-slot h-48 rounded-[18px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center" data-slot-name="Contemporary Category Cover">
+                <span class="font-mono text-[10px] text-oxblood font-semibold">[ CONTEMPORARY COVER ]</span>
+                <span class="text-xs font-bold text-espresso mt-1">Luxury Knitwear & Tailored Drape</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-espresso group-hover:text-oxblood transition-colors">Contemporary</h3>
+              <p class="text-xs sm:text-sm text-espresso/80 mt-1.5 leading-relaxed">
+                Elevated luxury weaves & fine-gauge knitwear. Features <strong>House of Agam S/S '26</strong>, <strong>House of Agam A/W '26</strong>, and <strong>Lyle & Scott A/W '25</strong>.
+              </p>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-oxblood/15 flex items-center justify-between text-xs font-bold text-oxblood">
+              <span>Open Contemporary Page</span>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </article>
+
+          <!-- Category 03: Merchandise -->
+          <article onclick="navigateTo('merchandise')" class="bento-card p-5 cursor-pointer group flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">CATEGORY 03</span>
+                <span class="font-mono text-xs text-espresso/70">1 PROJECT • LEKKA</span>
+              </div>
+              <div class="asset-slot h-48 rounded-[20px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center" data-slot-name="Merchandise Category Cover">
+                <span class="font-mono text-[10px] text-oxblood font-semibold">[ MERCHANDISE COVER ]</span>
+                <span class="text-xs font-bold text-espresso mt-1">Lekka Custom Graphic Tee</span>
+              </div>
+              <h3 class="text-xl font-extrabold text-espresso group-hover:text-oxblood transition-colors">Merchandise</h3>
+              <p class="text-xs sm:text-sm text-espresso/80 mt-1.5 leading-relaxed">
+                Bespoke brand merchandise developed for <strong>Lekka</strong>, featuring custom graphic placement, heavyweight single-jersey blank selection, and print execution.
+              </p>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-oxblood/15 flex items-center justify-between text-xs font-bold text-oxblood">
+              <span>Open Merchandise Page</span>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- LUXURY & STREETWEAR TECHNICAL COMPETENCIES MATRIX (Why Brands Hire Chahat) -->
+      <section class="bento-card p-6 sm:p-8 reveal-item">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-oxblood/15">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-oxblood font-bold">CORE DESIGN CAPABILITIES</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-espresso mt-1">Built for High-Growth Streetwear & Luxury Houses</h2>
+          </div>
+          <a href="https://chahataneja2003-maker.github.io/Chahat-fashion-portfolio/" target="_blank" rel="noopener noreferrer" class="self-start md:self-auto px-4 py-2 rounded-pill bg-oxblood text-cream-ivory text-xs font-bold hover:bg-oxblood-dark transition inline-flex items-center gap-1">
+            View Full Resume & Credentials →
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-6">
+          <div class="bg-cream-warm/65 rounded-[22px] p-5 border border-oxblood/10">
+            <div class="font-mono text-xs text-oxblood font-bold mb-2">01 / TEXTILE & YARN R&D</div>
+            <h3 class="font-bold text-base text-espresso">Luxury & Natural Fibres</h3>
+            <p class="text-xs text-espresso/80 mt-2 leading-relaxed">
+              Sourcing & mill development across Suvin cotton, Lyocell, Linen, bamboo, hemp, heavy loopknits, and multi-gauge merino wool.
+            </p>
+          </div>
+
+          <div class="bg-cream-warm/65 rounded-[22px] p-5 border border-oxblood/10">
+            <div class="font-mono text-xs text-oxblood font-bold mb-2">02 / FIT & SILHOUETTE</div>
+            <h3 class="font-bold text-base text-espresso">21+ Fit Studies</h3>
+            <p class="text-xs text-espresso/80 mt-2 leading-relaxed">
+              Studied silhouettes across 21+ international menswear &amp; streetwear brands to engineer signature drop-shoulder &amp; tailored blocks.
+            </p>
+          </div>
+
+          <div class="bg-cream-warm/65 rounded-[22px] p-5 border border-oxblood/10">
+            <div class="font-mono text-xs text-oxblood font-bold mb-2">03 / TECHNICAL PRODUCTION</div>
+            <h3 class="font-bold text-base text-espresso">CADs & Sampling Execution</h3>
+            <p class="text-xs text-espresso/80 mt-2 leading-relaxed">
+              Factory-ready Adobe Illustrator flat CADs, stitch-per-inch (SPI) callouts, wash recipes, trim sourcing, and target FOB margin optimization.
+            </p>
+          </div>
+
+          <div class="bg-cream-warm/65 rounded-[22px] p-5 border border-oxblood/10">
+            <div class="font-mono text-xs text-oxblood font-bold mb-2">04 / CREATIVE DIRECTION</div>
+            <h3 class="font-bold text-base text-espresso">Campaign & Drop Strategy</h3>
+            <p class="text-xs text-espresso/80 mt-2 leading-relaxed">
+              End-to-end collection storytelling, lookbook styling, coordinated menswear/womenswear capsules, and Tier-1 Indian retail merchandising.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+
+    <!-- =====================================================================
+         VIEW 1: STREETWEAR CATEGORY PAGE (#streetwear)
+    ====================================================================== -->
+    <section id="view-streetwear" class="portfolio-view hidden space-y-7">
+      
+      <!-- Breadcrumb & Category Header Bento -->
+      <div class="bento-oxblood p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <button onclick="navigateTo('overview')" class="inline-flex items-center gap-2 text-xs font-mono text-oxblood-muted hover:text-cream-ivory transition">
+            <span>← BACK TO OVERVIEW</span>
+          </button>
+          <span class="font-mono text-xs px-3 py-1 rounded-pill bg-cream-ivory/15 text-cream-ivory">DIVISION 01 / STREETWEAR</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div class="lg:col-span-8">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-cream-ivory">Streetwear & Subculture Capsules</h1>
+            <p class="text-sm sm:text-base text-oxblood-muted mt-3 max-w-2xl leading-relaxed">
+              Two signature streetwear capsules: a mock extension graphic tee designed for DZ Commune inspired by their current philosophy and extraterrestrial theme, alongside the Ware11 Formula 1-inspired collection of 5 graphic T-shirts dedicated to 5 iconic drivers.
+            </p>
+          </div>
+          <div class="lg:col-span-4 grid grid-cols-3 gap-2.5">
+            <div class="bg-cream-ivory/10 rounded-2xl p-3 text-center border border-cream-ivory/10">
+              <div class="text-lg sm:text-xl font-extrabold text-cream-ivory">02</div>
+              <div class="text-[10px] font-mono text-oxblood-muted uppercase">Projects</div>
+            </div>
+            <div class="bg-cream-ivory/10 rounded-2xl p-3 text-center border border-cream-ivory/10">
+              <div class="text-lg sm:text-xl font-extrabold text-cream-ivory">06</div>
+              <div class="text-[10px] font-mono text-oxblood-muted uppercase">Graphic Tees</div>
+            </div>
+            <div class="bg-cream-ivory/10 rounded-2xl p-3 text-center border border-cream-ivory/10">
+              <div class="text-lg sm:text-xl font-extrabold text-cream-ivory">05</div>
+              <div class="text-[10px] font-mono text-oxblood-muted uppercase">F1 Drivers</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 1.1: DZ COMMUNE — MOCK EXTENSION GRAPHIC TEE -->
+      <article class="bento-card p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-oxblood/15">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">PROJECT 1.1 • COLLECTION EXTENSION</span>
+              <span class="font-mono text-xs text-oxblood font-semibold">CONCEPT GRAPHIC TEE</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso">DZ Commune: Extraterrestrial Perspective Graphic Tee</h2>
+            <p class="text-xs sm:text-sm text-espresso/80 mt-1.5 max-w-3xl leading-relaxed">
+              A graphic T-shirt designed as an extension of DZ Commune's existing collection, inspired by its philosophy of individuality, self-expression, and viewing the human experience through an extraterrestrial perspective.
+            </p>
+          </div>
+          <button onclick="openPdfDocument('DZ Commune: Extraterrestrial Perspective Lookbook PDF', 'dz-commune-lookbook.pdf')" class="self-start lg:self-auto px-5 py-3 rounded-pill bg-oxblood text-cream-ivory text-xs sm:text-sm font-bold hover:bg-oxblood-dark transition shadow-md shrink-0">
+            Explore Lookbook →
+          </button>
+        </div>
+
+        <!-- 4-Box Layout: 1. Lookbook (PDF + Cover Image), 2. Embroidery Mockup, 3. Collar & Fabric Close-Up, 4. Flat Sketch -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Box 1: Lookbook (PDF with Cover Image Slot + PDF Button) -->
+          <div class="lg:col-span-6 rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between">
+            <div class="asset-slot h-[290px] sm:h-[340px] rounded-[18px] bg-cream-warm p-5 flex flex-col justify-between text-center" data-slot-name="DZ Commune Lookbook Cover">
+              <div class="flex justify-between items-center">
+                <span class="font-mono text-[10px] bg-cream-surface px-3 py-1 rounded-pill border border-oxblood/20 font-semibold text-espresso">01 • LOOKBOOK PDF</span>
+                <span class="font-mono text-[10px] text-oxblood font-bold">COVER IMAGE SLOT</span>
+              </div>
+              <div class="my-auto">
+                <p class="font-mono text-xs text-oxblood font-bold">[ PHASE 2 UPLOAD: DZ COMMUNE LOOKBOOK COVER ]</p>
+                <p class="text-sm font-bold text-espresso mt-1">DZ Commune Collection Lookbook</p>
+                <p class="text-xs text-espresso/70 mt-1">Upload cover image &amp; attach PDF file in Phase 2</p>
+              </div>
+              <span class="font-mono text-[10px] text-espresso/70">EXTRATERRESTRIAL PERSPECTIVE CAPSULE</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso">01. Collection Lookbook</h3>
+                <p class="font-mono text-[11px] text-espresso/70">PDF Lookbook + Cover Visual</p>
+              </div>
+              <button onclick="openPdfDocument('DZ Commune: Extraterrestrial Perspective Lookbook PDF', 'dz-commune-lookbook.pdf')" class="px-4 py-2 rounded-pill bg-oxblood text-cream-ivory text-xs font-bold hover:bg-oxblood-dark transition shadow-sm shrink-0">
+                Open Lookbook PDF ↗
+              </button>
+            </div>
+          </div>
+
+          <!-- Right 3 Image Boxes -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Box 2: Embroidery Mockup -->
+            <div class="asset-slot h-44 sm:h-48 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="DZ Commune Embroidery Mockup">
+              <span class="font-mono text-[10px] text-oxblood font-bold">[ 02 • EMBROIDERY MOCKUP ]</span>
+              <p class="text-xs font-bold text-espresso my-auto">Front Embroidery &amp; Contrast Sleeve Star Detailing Mockup</p>
+              <span class="font-mono text-[9px] text-espresso/70">IMAGE SLOT</span>
+            </div>
+
+            <!-- Box 3: Collar and Fabric Close-Up -->
+            <div class="asset-slot h-44 sm:h-48 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="DZ Commune Collar & Fabric Close-Up">
+              <span class="font-mono text-[10px] text-oxblood font-bold">[ 03 • COLLAR &amp; FABRIC ]</span>
+              <p class="text-xs font-bold text-espresso my-auto">Collar Rib &amp; Double Jersey / Bleached Denim Colour-Block Macro</p>
+              <span class="font-mono text-[9px] text-espresso/70">CLOSE-UP IMAGE SLOT</span>
+            </div>
+
+            <!-- Box 4: Flat Sketch -->
+            <div class="sm:col-span-2 asset-slot h-44 sm:h-48 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="DZ Commune Flat Sketch">
+              <span class="font-mono text-[10px] text-oxblood font-bold">[ 04 • FLAT SKETCH ]</span>
+              <p class="text-xs sm:text-sm font-bold text-espresso my-auto">Front &amp; Back Technical Flat Sketch with Colour-Blocking &amp; Embroidery Placement</p>
+              <span class="font-mono text-[10px] text-espresso/70">VECTOR FLAT SKETCH IMAGE SLOT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Design Narrative & Spec Bar -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="bg-cream-warm/60 rounded-2xl p-4 border border-oxblood/10">
+            <div class="font-mono text-[11px] font-bold text-oxblood">CONCEPT & PHILOSOPHY</div>
+            <p class="text-xs text-espresso/85 mt-1 leading-relaxed">
+              Extends DZ Commune's existing universe by examining human individuality and self-expression through an extraterrestrial perspective.
+            </p>
+          </div>
+          <div class="bg-cream-warm/60 rounded-2xl p-4 border border-oxblood/10">
+            <div class="font-mono text-[11px] font-bold text-oxblood">SILHOUETTE & FABRIC</div>
+            <p class="text-xs text-espresso/85 mt-1 leading-relaxed">
+              Heavyweight double jersey with a bio-enzyme wash, paired with colour-blocking done in bleached white lightweight denim fabric with matching GSM.
+            </p>
+          </div>
+          <div class="bg-cream-warm/60 rounded-2xl p-4 border border-oxblood/10">
+            <div class="font-mono text-[11px] font-bold text-oxblood">GRAPHIC &amp; EMBROIDERY EXECUTION</div>
+            <p class="text-xs text-espresso/85 mt-1 leading-relaxed">
+              Layered screenprint and tactile puff-ink detailing calibrated for crisp line fidelity and wash durability, complemented by front embroidery and contrast star embroidery details on the sleeves.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 1.2: WARE11 — FORMULA 1 TEE COLLECTION -->
+      <article class="bento-framed-oxblood p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-oxblood/15">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">PROJECT 1.2 • 5-TEE CAPSULE</span>
+              <span class="font-mono text-xs text-oxblood font-semibold">5 ICONIC F1 DRIVERS</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso">Ware11: Formula 1 Tee Collection</h2>
+            <p class="text-xs sm:text-sm text-espresso/80 mt-1.5 max-w-3xl leading-relaxed">
+              A 5-piece graphic T-shirt capsule where each tee pays tribute to one iconic Formula 1 driver, weaving together their team radio signal, famous quote, signature circuit, race car, helmet livery, and iconic pose.
+            </p>
+          </div>
+          <button onclick="openPdfDocument('Ware11: Formula 1 Tee Collection Lookbook PDF', 'ware11-f1-lookbook.pdf')" class="self-start lg:self-auto px-5 py-3 rounded-pill bg-oxblood text-cream-ivory text-xs sm:text-sm font-bold hover:bg-oxblood-dark transition shadow-md shrink-0">
+            Open Lookbook PDF ↗
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="asset-slot h-56 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Ware11 F1 Driver Tee 01">
+            <span class="font-mono text-[10px] text-oxblood font-bold">[ DRIVER TEE 01 ]</span>
+            <p class="text-xs font-bold text-espresso my-auto">Radio Signal • Quote • Circuit • Car • Helmet • Pose</p>
+            <span class="font-mono text-[9px] text-espresso/70">DROP-SHOULDER TEE</span>
+          </div>
+          <div class="asset-slot h-56 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Ware11 F1 Driver Tee 02">
+            <span class="font-mono text-[10px] text-oxblood font-bold">[ DRIVER TEE 02 ]</span>
+            <p class="text-xs font-bold text-espresso my-auto">Radio Signal • Quote • Circuit • Car • Helmet • Pose</p>
+            <span class="font-mono text-[9px] text-espresso/70">DROP-SHOULDER TEE</span>
+          </div>
+          <div class="asset-slot h-56 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Ware11 F1 Driver Tee 03">
+            <span class="font-mono text-[10px] text-oxblood font-bold">[ DRIVER TEE 03 ]</span>
+            <p class="text-xs font-bold text-espresso my-auto">Radio Signal • Quote • Circuit • Car • Helmet • Pose</p>
+            <span class="font-mono text-[9px] text-espresso/70">DROP-SHOULDER TEE</span>
+          </div>
+          <div class="asset-slot h-56 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Ware11 F1 Driver Tee 04">
+            <span class="font-mono text-[10px] text-oxblood font-bold">[ DRIVER TEE 04 ]</span>
+            <p class="text-xs font-bold text-espresso my-auto">Radio Signal • Quote • Circuit • Car • Helmet • Pose</p>
+            <span class="font-mono text-[9px] text-espresso/70">DROP-SHOULDER TEE</span>
+          </div>
+          <div class="asset-slot h-56 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Ware11 F1 Driver Tee 05">
+            <span class="font-mono text-[10px] text-oxblood font-bold">[ DRIVER TEE 05 ]</span>
+            <p class="text-xs font-bold text-espresso my-auto">Radio Signal • Quote • Circuit • Car • Helmet • Pose</p>
+            <span class="font-mono text-[9px] text-espresso/70">DROP-SHOULDER TEE</span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+
+    <!-- =====================================================================
+         VIEW 2: CONTEMPORARY CATEGORY PAGE (#contemporary)
+    ====================================================================== -->
+    <section id="view-contemporary" class="portfolio-view hidden space-y-7">
+      
+      <!-- Category Header Bento -->
+      <div class="bento-oxblood p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <button onclick="navigateTo('overview')" class="inline-flex items-center gap-2 text-xs font-mono text-oxblood-muted hover:text-cream-ivory transition">
+            <span>← BACK TO OVERVIEW</span>
+          </button>
+          <span class="font-mono text-xs px-3 py-1 rounded-pill bg-cream-ivory/15 text-cream-ivory">DIVISION 02 / CONTEMPORARY</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div class="lg:col-span-8">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-cream-ivory">Contemporary &amp; Luxury Knitwear</h1>
+            <p class="text-sm sm:text-base text-oxblood-muted mt-3 max-w-3xl leading-relaxed">
+              At House of Agam, a premium contemporary label rooted in South Indian culture, I developed both the core and seasonal collections for S/S '26 and A/W '26, reinterpreting regional heritage themes with a modern, timeless sensibility. Alongside this, I created two mini collections for Lyle &amp; Scott: "Brother &amp; Me," a menswear and kidswear twinning capsule for an adult man and young boy, and "5 Elements of Life," a womenswear collection where each piece embodies one of the five natural elements while honoring Lyle &amp; Scott's brand identity, achieving a 68% selection rate for head office review.
+            </p>
+          </div>
+          <div class="lg:col-span-4 grid grid-cols-3 gap-2.5">
+            <div class="bg-cream-ivory/10 rounded-2xl p-3 text-center border border-cream-ivory/10">
+              <div class="text-lg sm:text-xl font-extrabold text-cream-ivory">04</div>
+              <div class="text-[10px] font-mono text-oxblood-muted uppercase">Collections</div>
+            </div>
+            <div class="bg-cream-ivory/10 rounded-2xl p-3 text-center border border-cream-ivory/10">
+              <div class="text-lg sm:text-xl font-extrabold text-cream-ivory">68%</div>
+              <div class="text-[10px] font-mono text-oxblood-muted uppercase">L&amp;S Selected</div>
+            </div>
+            <div class="bg-cream-ivory/10 rounded-2xl p-3 text-center border border-cream-ivory/10">
+              <div class="text-lg sm:text-xl font-extrabold text-cream-ivory">15+</div>
+              <div class="text-[10px] font-mono text-oxblood-muted uppercase">Fit Benchmarks</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLLECTION 2.1: HOUSE OF AGAM — S/S '26 (KARU CORE & OLAI SEASONAL — 5 BOXES) -->
+      <article class="bento-card p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-oxblood/15">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">HOUSE OF AGAM • S/S '26</span>
+              <span class="font-mono text-xs text-oxblood font-semibold">KARU (CORE) &amp; OLAI (SEASONAL)</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso">House of Agam: S/S '26 "Karu" &amp; "Olai" Collections</h2>
+            <p class="text-xs sm:text-sm text-espresso/80 mt-1">Two complementary lines sharing one unified S/S '26 Lookbook: <strong>Karu</strong> (the foundational South Indian core line) and <strong>Olai</strong> (the seasonal palm-leaf craft capsule).</p>
+          </div>
+          <a href="https://houseofagam.com" target="_blank" rel="noopener noreferrer" class="self-start lg:self-auto px-5 py-3 rounded-pill bg-oxblood text-cream-ivory text-xs sm:text-sm font-bold hover:bg-oxblood-dark transition shadow-md shrink-0 inline-flex items-center gap-1.5">
+            <span>See the Collection Live</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <!-- 5 Clickable PDF Document Cards (1 Shared Lookbook + 2 Karu Core + 2 Olai Seasonal) -->
+        <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+          <!-- Box 1: Shared Lookbook PDF (Spans 2 cols on desktop) -->
+          <div onclick="openPdfDocument('House of Agam S/S 26: Unified Karu & Olai Lookbook PDF', 'agam-ss26-lookbook.pdf')" class="md:col-span-2 group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Agam SS26 Shared Lookbook Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ COVER 01 • SHARED ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">Unified S/S '26 Lookbook Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Shared across Karu (Core) &amp; Olai (Seasonal)</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">LOOKBOOK PDF</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Karu &amp; Olai Lookbook</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Shared Campaign PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+
+          <!-- Box 2: Karu (Core) Tech Packs PDF (Spans 2 cols on desktop) -->
+          <div onclick="openPdfDocument('House of Agam S/S 26: Karu (Core) Tech Packs PDF', 'agam-ss26-karu-techpacks.pdf')" class="md:col-span-2 group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Agam SS26 Karu Core Tech Packs Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ COVER 02 • KARU CORE ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">Karu (Core) Tech Packs Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Attach Core Tech Pack Cover / CAD</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">TECH PACKS PDF</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Karu (Core) Tech Packs</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Click to open PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+
+          <!-- Box 3: Karu (Core) Mood Boards PDF (Spans 2 cols on desktop) -->
+          <div onclick="openPdfDocument('House of Agam S/S 26: Karu (Core) Mood Boards PDF', 'agam-ss26-karu-moodboards.pdf')" class="md:col-span-2 group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Agam SS26 Karu Core Mood Board Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ COVER 03 • KARU CORE ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">Karu (Core) Mood Board Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Attach Core Concept &amp; Swatch Cover</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">MOOD BOARDS PDF</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Karu (Core) Mood Boards</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Click to open PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+
+          <!-- Box 4: Olai (Seasonal) Tech Packs PDF (Spans 3 cols on desktop) -->
+          <div onclick="openPdfDocument('House of Agam S/S 26: Olai (Seasonal) Tech Packs PDF', 'agam-ss26-olai-techpacks.pdf')" class="md:col-span-3 group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Agam SS26 Olai Seasonal Tech Packs Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ COVER 04 • OLAI SEASONAL ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">Olai (Seasonal) Tech Packs Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Attach Olai Seasonal Tech Pack Cover / CAD</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">TECH PACKS PDF</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Olai (Seasonal) Tech Packs</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Click to open PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+
+          <!-- Box 5: Olai (Seasonal) Mood Boards PDF (Spans 3 cols on desktop) -->
+          <div onclick="openPdfDocument('House of Agam S/S 26: Olai (Seasonal) Mood Boards PDF', 'agam-ss26-olai-moodboards.pdf')" class="md:col-span-3 group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Agam SS26 Olai Seasonal Mood Board Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ COVER 05 • OLAI SEASONAL ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">Olai (Seasonal) Mood Board Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Attach Olai Seasonal Mood Board Cover</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">MOOD BOARDS PDF</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Olai (Seasonal) Mood Boards</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Click to open PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- COLLECTION 2.2: HOUSE OF AGAM — A/W '26 (KARU CORE & NEELAKURINJI SEASONAL — 4 BOXES) -->
+      <article class="bento-framed-oxblood p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-oxblood/15">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">HOUSE OF AGAM • A/W '26</span>
+              <span class="font-mono text-xs text-oxblood font-semibold">KARU (CORE) &amp; NEELAKURINJI (SEASONAL)</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso">House of Agam: A/W '26 "Karu" &amp; "Neelakurinji" Collections</h2>
+            <p class="text-xs sm:text-sm text-espresso/80 mt-1">Featuring <strong>Karu</strong> (the A/W '26 core evolution) alongside <strong>Neelakurinji</strong> (the seasonal capsule inspired by the twelve-year Western Ghats botanical bloom).</p>
+          </div>
+          <span class="self-start lg:self-auto px-5 py-3 rounded-pill bg-oxblood/85 text-cream-ivory text-xs sm:text-sm font-bold shadow-md shrink-0 cursor-default select-none">
+            Will Be Live Soon
+          </span>
+        </div>
+
+        <!-- 4 Clickable PDF Document Cards (2 for Karu Core + 2 for Neelakurinji Seasonal) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Box 1: Karu (Core) Tech Packs PDF -->
+          <div onclick="openPdfDocument('House of Agam A/W 26: Karu (Core) Tech Packs PDF', 'agam-aw26-karu-techpacks.pdf')" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Agam AW26 Karu Core Tech Packs Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ KARU CORE • 01 ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">Karu (Core) Tech Packs Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Attach Core Tech Pack Cover</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">TECH PACKS PDF</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Karu (Core) Tech Packs</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Click to open PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+
+          <!-- Box 2: Karu (Core) Mood Boards PDF -->
+          <div onclick="openPdfDocument('House of Agam A/W 26: Karu (Core) Mood Boards PDF', 'agam-aw26-karu-moodboards.pdf')" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Agam AW26 Karu Core Mood Board Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ KARU CORE • 02 ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">Karu (Core) Mood Board Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Attach Core Concept Cover</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">MOOD BOARDS PDF</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Karu (Core) Mood Boards</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Click to open PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+
+          <!-- Box 3: Neelakurinji (Seasonal) Tech Packs PDF -->
+          <div onclick="openPdfDocument('House of Agam A/W 26: Neelakurinji (Seasonal) Tech Packs PDF', 'agam-aw26-neelakurinji-techpacks.pdf')" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Agam AW26 Neelakurinji Tech Packs Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ NEELAKURINJI • 03 ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">Neelakurinji Tech Packs Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Attach Seasonal Tech Pack Cover</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">TECH PACKS PDF</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Neelakurinji Tech Packs</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Click to open PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+
+          <!-- Box 4: Neelakurinji (Seasonal) Mood Boards PDF -->
+          <div onclick="openPdfDocument('House of Agam A/W 26: Neelakurinji (Seasonal) Mood Boards PDF', 'agam-aw26-neelakurinji-moodboards.pdf')" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Agam AW26 Neelakurinji Mood Board Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ NEELAKURINJI • 04 ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">Neelakurinji Mood Board Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Attach Seasonal Concept Cover</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">MOOD BOARDS PDF</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Neelakurinji Mood Boards</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Click to open PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- COLLECTION 2.3: LYLE & SCOTT — MINI COLLECTION 01: BROTHER & ME -->
+      <article class="bento-card p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-oxblood/15">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">LYLE &amp; SCOTT • MINI COLLECTION 01</span>
+              <span class="font-mono text-xs text-oxblood font-semibold">MENSWEAR &amp; KIDSWEAR TWINNING</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso">Lyle &amp; Scott: "Brother &amp; Me" Collection</h2>
+            <p class="text-xs sm:text-sm text-espresso/80 mt-1">Coordinated menswear and kidswear twinning sets designed around shared heritage knitwear codes for an adult male and young boy.</p>
+          </div>
+          <button onclick="openPdfDocument('Lyle & Scott: Brother & Me Lookbook PDF', 'lyle-brother-lookbook.pdf')" class="self-start lg:self-auto px-5 py-3 rounded-pill bg-oxblood text-cream-ivory text-xs sm:text-sm font-bold hover:bg-oxblood-dark transition shadow-md shrink-0">
+            Look at the Lookbook →
+          </button>
+        </div>
+
+        <!-- 3 Clickable PDF Document Cards: Lookbook, Flat Sketches & Cost Sheets -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- PDF 1: Lookbook -->
+          <div onclick="openPdfDocument('Lyle & Scott: Brother & Me Lookbook PDF', 'lyle-brother-lookbook.pdf')" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-56 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Lyle & Scott Brother & Me Lookbook Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ COVER IMAGE 01 ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">Brother &amp; Me Lookbook Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Attach Twinning Lookbook Cover in Phase 2</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">PDF DOCUMENT</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Collection Lookbook</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Click to open Lookbook PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+
+          <!-- PDF 2: Flat Sketches -->
+          <div onclick="openPdfDocument('Lyle & Scott: Brother & Me Flat Sketches PDF', 'lyle-brother-flats.pdf')" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-56 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Lyle & Scott Brother & Me Flat Sketches Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ COVER IMAGE 02 ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">Brother &amp; Me Flat Sketches Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Attach Vector Flat CAD Cover in Phase 2</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">PDF DOCUMENT</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Flat Sketches &amp; CADs</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Click to open Flat Sketches PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+
+          <!-- PDF 3: Cost Sheets -->
+          <div onclick="openPdfDocument('Lyle & Scott: Brother & Me Cost Sheets PDF', 'lyle-brother-costsheets.pdf')" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-56 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Lyle & Scott Brother & Me Cost Sheets Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ COVER IMAGE 03 ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">Brother &amp; Me Cost Sheets Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Attach Costing &amp; BOM Cover in Phase 2</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">PDF DOCUMENT</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Cost Sheets &amp; BOM</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Click to open Cost Sheets PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- COLLECTION 2.4: LYLE & SCOTT — MINI COLLECTION 02: 5 ELEMENTS OF LIFE -->
+      <article class="bento-framed-oxblood p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-oxblood/15">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">LYLE &amp; SCOTT • MINI COLLECTION 02</span>
+              <span class="font-mono text-xs text-oxblood font-semibold">WOMENSWEAR • 68% BRAND SELECTION RATE</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso">Lyle &amp; Scott: "5 Elements of Life" Womenswear Collection</h2>
+            <p class="text-xs sm:text-sm text-espresso/80 mt-1">A five-piece womenswear collection where each garment embodies one of the five elements of life while staying faithful to Lyle &amp; Scott's heritage identity, earning a 68% selection rate for head office review.</p>
+          </div>
+          <button onclick="openPdfDocument('Lyle & Scott: 5 Elements of Life Lookbook PDF', 'lyle-elements-lookbook.pdf')" class="self-start lg:self-auto px-5 py-3 rounded-pill bg-oxblood text-cream-ivory text-xs sm:text-sm font-bold hover:bg-oxblood-dark transition shadow-md shrink-0">
+            Look at the Lookbook →
+          </button>
+        </div>
+
+        <!-- 3 Clickable PDF Document Cards: Lookbook, Flat Sketches & Cost Sheets -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- PDF 1: Lookbook -->
+          <div onclick="openPdfDocument('Lyle & Scott: 5 Elements of Life Lookbook PDF', 'lyle-elements-lookbook.pdf')" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-56 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Lyle & Scott 5 Elements Lookbook Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ COVER IMAGE 01 ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">5 Elements Lookbook Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Attach Womenswear Lookbook Cover in Phase 2</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">PDF DOCUMENT</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Collection Lookbook</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Click to open Lookbook PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+
+          <!-- PDF 2: Flat Sketches -->
+          <div onclick="openPdfDocument('Lyle & Scott: 5 Elements of Life Flat Sketches PDF', 'lyle-elements-flats.pdf')" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-56 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Lyle & Scott 5 Elements Flat Sketches Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ COVER IMAGE 02 ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">5 Elements Flat Sketches Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Attach Vector Flat CAD Cover in Phase 2</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">PDF DOCUMENT</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Flat Sketches &amp; CADs</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Click to open Flat Sketches PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+
+          <!-- PDF 3: Cost Sheets -->
+          <div onclick="openPdfDocument('Lyle & Scott: 5 Elements of Life Cost Sheets PDF', 'lyle-elements-costsheets.pdf')" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
+            <div class="asset-slot h-56 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Lyle & Scott 5 Elements Cost Sheets Cover">
+              <span class="font-mono text-[10px] text-oxblood font-bold self-start">[ COVER IMAGE 03 ]</span>
+              <div class="my-auto">
+                <p class="text-xs font-bold text-espresso">5 Elements Cost Sheets Cover</p>
+                <p class="text-[11px] text-espresso/70 mt-1">Attach Costing &amp; BOM Cover in Phase 2</p>
+              </div>
+              <span class="font-mono text-[10px] text-oxblood font-semibold">PDF DOCUMENT</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso group-hover:text-oxblood transition">Cost Sheets &amp; BOM</h3>
+                <p class="font-mono text-[11px] text-espresso/70">Click to open Cost Sheets PDF</p>
+              </div>
+              <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory flex items-center justify-center text-xs font-bold group-hover:translate-x-0.5 transition-transform">↗</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+
+    <!-- =====================================================================
+         VIEW 3: MERCHANDISE CATEGORY PAGE (#merchandise)
+    ====================================================================== -->
+    <section id="view-merchandise" class="portfolio-view hidden space-y-7">
+      
+      <!-- Category Header Bento -->
+      <div class="bento-oxblood p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <button onclick="navigateTo('overview')" class="inline-flex items-center gap-2 text-xs font-mono text-oxblood-muted hover:text-cream-ivory transition">
+            <span>← BACK TO OVERVIEW</span>
+          </button>
+          <span class="font-mono text-xs px-3 py-1 rounded-pill bg-cream-ivory/15 text-cream-ivory">DIVISION 03 / MERCHANDISE</span>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+          <div class="lg:col-span-8">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-cream-ivory">Brand Merchandise: Lekka</h1>
+            <p class="text-sm sm:text-base text-oxblood-muted mt-3 max-w-2xl leading-relaxed">
+              Collector-grade brand merchandise designed for Lekka: custom graphic illustration, heavyweight single-jersey blank engineering, and tactile screenprint execution.
+            </p>
+          </div>
+          <div class="lg:col-span-4 grid grid-cols-2 gap-2.5">
+            <div class="bg-cream-ivory/10 rounded-2xl p-3 text-center border border-cream-ivory/10">
+              <div class="text-lg sm:text-xl font-extrabold text-cream-ivory">01</div>
+              <div class="text-[10px] font-mono text-oxblood-muted uppercase">Signature Tee</div>
+            </div>
+            <div class="bg-cream-ivory/10 rounded-2xl p-3 text-center border border-cream-ivory/10">
+              <div class="text-lg sm:text-xl font-extrabold text-cream-ivory">LEKKA</div>
+              <div class="text-[10px] font-mono text-oxblood-muted uppercase">Brand Client</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SINGLE PROJECT: LEKKA GRAPHIC TEE -->
+      <article class="bento-card p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-oxblood/15">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">MERCHANDISE PROJECT • LEKKA</span>
+              <span class="font-mono text-xs text-oxblood font-semibold">CUSTOM GRAPHIC T-SHIRT</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso">Lekka: Brand Identity Graphic Tee</h2>
+            <p class="text-xs sm:text-sm text-espresso/80 mt-1">Bespoke Graphic Artwork, Silhouette Block Selection & Print Execution for Lekka</p>
+          </div>
+          <a href="https://www.instagram.com/lekkaofficial/" target="_blank" rel="noopener noreferrer" aria-label="Visit @lekkaofficial on Instagram" class="self-start lg:self-auto px-5 py-3 rounded-pill bg-oxblood text-cream-ivory text-xs sm:text-sm font-bold hover:bg-oxblood-dark transition shadow-md shrink-0 inline-flex items-center gap-1.5">
+            <span>Visit Lekka</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 asset-slot h-[320px] sm:h-[380px] rounded-[22px] bg-cream-warm p-6 flex flex-col justify-between text-center" data-slot-name="Lekka Graphic Tee Hero">
+            <span class="font-mono text-[11px] text-oxblood font-bold self-start">[ PHASE 2 UPLOAD: LEKKA GRAPHIC TEE ]</span>
+            <div class="my-auto">
+              <p class="text-base font-bold text-espresso">Lekka Graphic Tee: Front & Back Mockup / Flat-Lay</p>
+              <p class="text-xs text-espresso/75 mt-1 max-w-md mx-auto">High-resolution apparel visual showcasing graphic placement, proportion, and garment drape.</p>
+            </div>
+            <span class="font-mono text-[10px] text-espresso/70 self-end">HEAVY SINGLE JERSEY • CUSTOM PRINT</span>
+          </div>
+
+          <div class="lg:col-span-5 grid grid-cols-1 gap-4">
+            <div class="asset-slot h-44 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Lekka Artwork & Print Detail">
+              <span class="font-mono text-[10px] text-oxblood font-bold">[ GRAPHIC ARTWORK DETAIL ]</span>
+              <p class="text-xs font-bold text-espresso my-auto">Close-up of Custom Typography, Illustration & Screenprint Finish</p>
+              <span class="font-mono text-[9px] text-espresso/70">HIGH-DENSITY / PLASTISOL / PUFF</span>
+            </div>
+            <div class="asset-slot h-44 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="Lekka Technical Flat CAD">
+              <span class="font-mono text-[10px] text-oxblood font-bold">[ FLAT CAD & PRINT PLACEMENT ]</span>
+              <p class="text-xs font-bold text-espresso my-auto">Adobe Illustrator Vector CAD, Collar Rib Spec & Artwork Scale</p>
+              <span class="font-mono text-[9px] text-espresso/70">PRODUCTION READY TECH SHEET</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ADDITIONAL SKILLS SECTION: SOCIAL MEDIA & CONTENT DIRECTION (@lekkaofficial) -->
+      <article class="bento-framed-oxblood p-6 sm:p-8 space-y-7">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-oxblood/15">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">ADDITIONAL SKILLS • SOCIAL &amp; VISUAL CONTENT</span>
+              <span class="font-mono text-xs text-oxblood font-semibold">1 CAROUSEL POST • 2 STORIES</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso">Brand Storytelling &amp; Social Content for @lekkaofficial</h2>
+            <p class="text-xs sm:text-sm text-espresso/80 mt-1 max-w-2xl">
+              Beyond apparel design, I love translating a brand's visual voice into scroll-stopping social formats. Here is a multi-slide Instagram carousel and two story drops created for <strong>@lekkaofficial</strong>.
+            </p>
+          </div>
+          <a href="https://www.instagram.com/lekkaofficial/" target="_blank" rel="noopener noreferrer" class="self-start lg:self-auto px-5 py-3 rounded-pill bg-oxblood text-cream-ivory text-xs sm:text-sm font-bold hover:bg-oxblood-dark transition shadow-md shrink-0 inline-flex items-center gap-2">
+            <span>Visit @lekkaofficial</span>
+            <span>↗</span>
+          </a>
+        </div>
+
+        <!-- Instagram Post Carousel + 2 Story Frames Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+          
+          <!-- Left 5 Cols: Floating Instagram Carousel Post Frame (Auto-advances every 2s + Manual Controls) -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="w-full max-w-[360px] bg-white text-neutral-900 rounded-[24px] shadow-[0_22px_50px_rgba(35,18,19,0.28)] border border-oxblood/15 overflow-hidden transform hover:-translate-y-1.5 transition-transform duration-300">
+              
+              <!-- Post Header -->
+              <div class="px-3.5 py-3 flex items-center justify-between border-b border-neutral-100">
+                <a href="https://www.instagram.com/lekkaofficial/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 group">
+                  <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 p-[2px]">
+                    <div class="w-full h-full rounded-full bg-oxblood text-cream-ivory font-extrabold text-[10px] flex items-center justify-center">LK</div>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-neutral-900 group-hover:text-oxblood transition">lekkaofficial</div>
+                    <div class="text-[10px] text-neutral-500">Original Merch Drop</div>
+                  </div>
+                </a>
+                <span class="text-neutral-400 font-bold tracking-widest text-xs">•••</span>
+              </div>
+
+              <!-- Carousel Viewport (1:1 Square Frame) -->
+              <div class="relative w-full aspect-square bg-cream-warm overflow-hidden select-none">
+                <div id="lekka-carousel-track" class="flex w-full h-full transition-transform duration-500 ease-out">
+                  
+                  <!-- Slide 1 -->
+                  <div class="asset-slot w-full h-full shrink-0 p-5 flex flex-col justify-between text-center bg-cream-warm" data-slot-name="Lekka IG Carousel Slide 01">
+                    <span class="self-end font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-neutral-900/75 text-white">1 / 4</span>
+                    <div class="my-auto">
+                      <span class="font-mono text-[10px] font-bold text-oxblood">[ SLIDE 01 • HERO COVER ]</span>
+                      <p class="text-sm font-extrabold text-espresso mt-1">Lekka Tee Drop: Front Editorial Shot</p>
+                      <p class="text-[11px] text-espresso/75 mt-1">Drop Slide 01 image in Phase 2</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-espresso/70">SWIPE FOR DETAILS →</span>
+                  </div>
+
+                  <!-- Slide 2 -->
+                  <div class="asset-slot w-full h-full shrink-0 p-5 flex flex-col justify-between text-center bg-cream-surface" data-slot-name="Lekka IG Carousel Slide 02">
+                    <span class="self-end font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-neutral-900/75 text-white">2 / 4</span>
+                    <div class="my-auto">
+                      <span class="font-mono text-[10px] font-bold text-oxblood">[ SLIDE 02 • GRAPHIC MACRO ]</span>
+                      <p class="text-sm font-extrabold text-espresso mt-1">Artwork &amp; Print Texture Close-Up</p>
+                      <p class="text-[11px] text-espresso/75 mt-1">Drop Slide 02 image in Phase 2</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-espresso/70">CRAFTED IN DETAIL</span>
+                  </div>
+
+                  <!-- Slide 3 -->
+                  <div class="asset-slot w-full h-full shrink-0 p-5 flex flex-col justify-between text-center bg-cream-warm" data-slot-name="Lekka IG Carousel Slide 03">
+                    <span class="self-end font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-neutral-900/75 text-white">3 / 4</span>
+                    <div class="my-auto">
+                      <span class="font-mono text-[10px] font-bold text-oxblood">[ SLIDE 03 • FIT &amp; STYLING ]</span>
+                      <p class="text-sm font-extrabold text-espresso mt-1">Silhouette Drape &amp; Styling Look</p>
+                      <p class="text-[11px] text-espresso/75 mt-1">Drop Slide 03 image in Phase 2</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-espresso/70">EVERYDAY STREET FIT</span>
+                  </div>
+
+                  <!-- Slide 4 -->
+                  <div class="asset-slot w-full h-full shrink-0 p-5 flex flex-col justify-between text-center bg-cream-surface" data-slot-name="Lekka IG Carousel Slide 04">
+                    <span class="self-end font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-neutral-900/75 text-white">4 / 4</span>
+                    <div class="my-auto">
+                      <span class="font-mono text-[10px] font-bold text-oxblood">[ SLIDE 04 • CALL TO ACTION ]</span>
+                      <p class="text-sm font-extrabold text-espresso mt-1">Back Print &amp; Drop Details Card</p>
+                      <p class="text-[11px] text-espresso/75 mt-1">Drop Slide 04 image in Phase 2</p>
+                    </div>
+                    <span class="font-mono text-[10px] text-espresso/70">@LEKKAOFFICIAL</span>
+                  </div>
+                </div>
+
+                <!-- Manual Prev / Next Carousel Buttons -->
+                <button type="button" onclick="moveLekkaSlide(-1)" aria-label="Previous slide" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 text-neutral-900 shadow-md flex items-center justify-center hover:bg-white transition text-xs font-bold z-10">‹</button>
+                <button type="button" onclick="moveLekkaSlide(1)" aria-label="Next slide" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full bg-white/90 text-neutral-900 shadow-md flex items-center justify-center hover:bg-white transition text-xs font-bold z-10">›</button>
+              </div>
+
+              <!-- Post Footer Icons, Pagination Dots & Caption -->
+              <div class="p-3.5 space-y-2 bg-white">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3 text-neutral-800">
+                    <!-- Heart -->
+                    <svg class="w-5 h-5 text-rose-600 fill-rose-600" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <!-- Comment -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    <!-- Share -->
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                  </div>
+
+                  <!-- Carousel Dots -->
+                  <div id="lekka-carousel-dots" class="flex items-center gap-1.5">
+                    <button type="button" onclick="goToLekkaSlide(0)" class="w-2 h-2 rounded-full bg-sky-500 transition-all"></button>
+                    <button type="button" onclick="goToLekkaSlide(1)" class="w-1.5 h-1.5 rounded-full bg-neutral-300 transition-all"></button>
+                    <button type="button" onclick="goToLekkaSlide(2)" class="w-1.5 h-1.5 rounded-full bg-neutral-300 transition-all"></button>
+                    <button type="button" onclick="goToLekkaSlide(3)" class="w-1.5 h-1.5 rounded-full bg-neutral-300 transition-all"></button>
+                  </div>
+
+                  <!-- Bookmark -->
+                  <svg class="w-5 h-5 text-neutral-800" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                </div>
+
+                <div class="text-[11px] font-bold text-neutral-900">Liked by creative_directors and 1,420 others</div>
+                <p class="text-[11px] text-neutral-700 leading-snug">
+                  <a href="https://www.instagram.com/lekkaofficial/" target="_blank" rel="noopener noreferrer" class="font-bold text-neutral-900 hover:underline">lekkaofficial</a> Made for slow mornings &amp; bold statements. Swipe through the custom merch drop details <span class="text-sky-700">#LekkaOfficial #MerchDrop</span>
+                </p>
+              </div>
+            </div>
+            <span class="mt-3 font-mono text-[11px] text-espresso/75">AUTO-SLIDES EVERY 2S • USE ARROWS OR DOTS TO BROWSE</span>
+          </div>
+
+          <!-- Right 7 Cols: Two 9:16 Vertical Instagram Story Frames (Inspired by Reference Story Mockup) -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            
+            <!-- Story Frame 01 -->
+            <div class="mx-auto w-full max-w-[265px] aspect-[9/16] rounded-[26px] bg-neutral-900 text-white p-3.5 shadow-[0_20px_44px_rgba(35,18,19,0.32)] border-4 border-espresso flex flex-col justify-between relative overflow-hidden">
+              <!-- Top Story Progress Bar & Handle -->
+              <div class="z-10 space-y-2.5">
+                <div class="flex gap-1">
+                  <div class="h-0.5 flex-1 bg-white rounded-full"></div>
+                  <div class="h-0.5 flex-1 bg-white/35 rounded-full"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <a href="https://www.instagram.com/lekkaofficial/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-oxblood text-cream-ivory font-bold text-[10px] flex items-center justify-center border border-white/40">LK</div>
+                    <div>
+                      <div class="text-[11px] font-bold leading-none">lekkaofficial</div>
+                      <div class="text-[9px] text-white/70 mt-0.5">Drop Teaser • 4h</div>
+                    </div>
+                  </a>
+                  <span class="text-white/80 text-xs font-bold">•••</span>
+                </div>
+              </div>
+
+              <!-- Center Asset Drop Slot -->
+              <div class="asset-slot dark-slot my-3 flex-1 rounded-[18px] p-4 flex flex-col justify-center items-center text-center" data-slot-name="Lekka IG Story 01 (9:16)">
+                <span class="font-mono text-[10px] text-cream-ivory font-bold">[ STORY 01 • 9:16 ]</span>
+                <p class="text-xs font-bold text-white mt-1.5">Teaser &amp; Behind-the-Scenes Graphic</p>
+                <p class="text-[10px] text-white/75 mt-1">Upload 1080×1920 Story graphic in Phase 2</p>
+              </div>
+
+              <!-- Bottom Interactive Story Pill ("Shop Now" style from reference image) -->
+              <div class="z-10 flex items-center justify-between gap-2 pt-1">
+                <a href="https://www.instagram.com/lekkaofficial/" target="_blank" rel="noopener noreferrer" class="mx-auto px-4 py-1.5 rounded-full bg-white text-neutral-900 font-bold text-[11px] shadow-md hover:bg-cream-surface transition flex items-center gap-1.5">
+                  <span>^</span>
+                  <span>Check Drop @lekkaofficial</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Story Frame 02 -->
+            <div class="mx-auto w-full max-w-[265px] aspect-[9/16] rounded-[26px] bg-neutral-900 text-white p-3.5 shadow-[0_20px_44px_rgba(35,18,19,0.32)] border-4 border-espresso flex flex-col justify-between relative overflow-hidden">
+              <!-- Top Story Progress Bar & Handle -->
+              <div class="z-10 space-y-2.5">
+                <div class="flex gap-1">
+                  <div class="h-0.5 flex-1 bg-white/45 rounded-full"></div>
+                  <div class="h-0.5 flex-1 bg-white rounded-full"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <a href="https://www.instagram.com/lekkaofficial/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-oxblood text-cream-ivory font-bold text-[10px] flex items-center justify-center border border-white/40">LK</div>
+                    <div>
+                      <div class="text-[11px] font-bold leading-none">lekkaofficial</div>
+                      <div class="text-[9px] text-white/70 mt-0.5">Community • 2h</div>
+                    </div>
+                  </a>
+                  <span class="text-white/80 text-xs font-bold">•••</span>
+                </div>
+              </div>
+
+              <!-- Center Asset Drop Slot -->
+              <div class="asset-slot dark-slot my-3 flex-1 rounded-[18px] p-4 flex flex-col justify-center items-center text-center" data-slot-name="Lekka IG Story 02 (9:16)">
+                <span class="font-mono text-[10px] text-cream-ivory font-bold">[ STORY 02 • 9:16 ]</span>
+                <p class="text-xs font-bold text-white mt-1.5">Launch Countdown &amp; Styling Poll</p>
+                <p class="text-[10px] text-white/75 mt-1">Upload 1080×1920 Story graphic in Phase 2</p>
+              </div>
+
+              <!-- Bottom Story Reply Bar (Inspired by reference image) -->
+              <div class="z-10 flex items-center gap-2 pt-1">
+                <div class="flex-1 px-3.5 py-1.5 rounded-full border border-white/45 text-[10px] text-white/80">
+                  Send message to @lekkaofficial...
+                </div>
+                <span class="text-sm">♡</span>
+                <span class="text-xs">➤</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </article>
+    </section>
+
+
+    <!-- =====================================================================
+         VIEW 4: CV, QUANTIFIABLE IMPACT & TECH PACK VAULT (#cv-specs)
+    ====================================================================== -->
+    <section id="view-cv-specs" class="portfolio-view hidden space-y-7">
+      
+      <!-- Header Bento -->
+      <div class="bento-oxblood p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <button onclick="navigateTo('overview')" class="inline-flex items-center gap-2 text-xs font-mono text-oxblood-muted hover:text-cream-ivory transition">
+            <span>← BACK TO OVERVIEW</span>
+          </button>
+          <span class="font-mono text-xs px-3 py-1 rounded-pill bg-cream-ivory/15 text-cream-ivory">CURRICULUM VITAE & TECH VAULT</span>
+        </div>
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-cream-ivory">Chahat Aneja | Resume & Spec Vault</h1>
+            <p class="text-sm sm:text-base text-oxblood-muted mt-2 max-w-2xl">
+              NIFT Graduate • Creative Head & Knitwear Specialist • Co-Creative Product Lead at House of Agam
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://chahataneja2003-maker.github.io/Chahat-fashion-portfolio/" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-pill bg-cream-surface text-espresso font-bold text-xs sm:text-sm hover:bg-cream-ivory transition shadow-lg inline-flex items-center gap-1.5">
+              <span>Open Official CV</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience & Education Bento Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left 7 Cols: Experience Timeline -->
+        <div class="lg:col-span-7 bento-card p-6 sm:p-8 space-y-6">
+          <div class="border-b border-oxblood/15 pb-4">
+            <span class="font-mono text-xs font-bold text-oxblood uppercase">EXPERIENCE & LEADERSHIP</span>
+            <h2 class="text-2xl font-extrabold text-espresso mt-1">Career Trajectory & Impact</h2>
+          </div>
+
+          <!-- Role 1 -->
+          <div class="relative pl-5 border-l-2 border-oxblood space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold text-espresso">Co-Creative Product Lead</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-pill bg-oxblood text-cream-ivory">HOUSE OF AGAM</span>
+            </div>
+            <p class="font-mono text-xs text-oxblood font-semibold">Creative Direction • Collection Architecture • Luxury Textile R&D</p>
+            <ul class="text-xs sm:text-sm text-espresso/85 space-y-2 pt-1 list-disc list-inside leading-relaxed">
+              <li>Directed end-to-end product development for the <strong>14-style A/W '26</strong> and <strong>S/S '26</strong> collections targeted at Indian Tier-1 metropolitan luxury retail.</li>
+              <li>Spearheaded a fit comparison study across <strong>15+ global menswear & luxury brands</strong>, working alongside grading, measurements, and BOMs to establish proprietary house blocks.</li>
+              <li>Engineered luxury textile developments across <strong>Suvin cotton, Lyocell, Linen, bamboo, and hemp</strong>, balancing fluid drape with commercial durability.</li>
+              <li>Conceptualized coordinated womenswear shawl-drape knitwear pieces to expand cross-category capsule cohesion.</li>
+            </ul>
+          </div>
+
+          <!-- Role 2 -->
+          <div class="relative pl-5 border-l-2 border-oxblood/40 space-y-2 pt-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-lg font-extrabold text-espresso">Knitwear & Menswear Collection Specialist</h3>
+              <span class="font-mono text-xs px-2.5 py-0.5 rounded-pill bg-cream-warm text-espresso border border-oxblood/20">LYLE & SCOTT • WARE11 • LEKKA</span>
+            </div>
+            <p class="font-mono text-xs text-oxblood font-semibold">Flat-Bed & Circular Knit Programming • Tech Packs • Vendor Costing</p>
+            <ul class="text-xs sm:text-sm text-espresso/85 space-y-2 pt-1 list-disc list-inside leading-relaxed">
+              <li>Developed production-ready knitwear & outerwear tech packs for <strong>Lyle & Scott A/W '25</strong>, specifying yarn ply, linking gauge, and rib recovery tolerances.</li>
+              <li>Designed the <strong>5-Driver Formula 1</strong> graphic tee collection for <strong>Ware11</strong>, integrating driver radio signals, quotes, circuits, cars, helmets, and iconic poses.</li>
+              <li>Built narrative-led streetwear and merchandise concepts (<strong>DZ Commune</strong> extension tee & <strong>Lekka</strong> custom graphic tee) with precision print & garment specs.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Education, Software & PDF Vault -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Education Card -->
+          <div class="bento-card p-6 space-y-3">
+            <span class="font-mono text-xs font-bold text-oxblood uppercase">EDUCATION</span>
+            <h3 class="text-xl font-extrabold text-espresso">National Institute of Fashion Technology (NIFT)</h3>
+            <p class="text-xs sm:text-sm font-semibold text-oxblood">NIFT Graduate • Bachelor of Design (B.Des) in Knitwear Design</p>
+            <p class="text-xs text-espresso/80 leading-relaxed">
+              Specialized training in circular & flat-bed knitting machinery, yarn science, garment construction, pattern making, draping, and apparel production management.
+            </p>
+          </div>
+
+          <!-- Technical Toolkit Card -->
+          <div class="bento-card p-6 space-y-4">
+            <span class="font-mono text-xs font-bold text-oxblood uppercase">DESIGN & PRODUCTION TOOLKIT</span>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 rounded-pill bg-cream-warm text-espresso font-mono text-xs font-semibold border border-oxblood/15">Adobe Illustrator (CADs)</span>
+              <span class="px-3 py-1.5 rounded-pill bg-cream-warm text-espresso font-mono text-xs font-semibold border border-oxblood/15">CLO 3D / Drape Simulation</span>
+              <span class="px-3 py-1.5 rounded-pill bg-cream-warm text-espresso font-mono text-xs font-semibold border border-oxblood/15">Adobe Photoshop</span>
+              <span class="px-3 py-1.5 rounded-pill bg-cream-warm text-espresso font-mono text-xs font-semibold border border-oxblood/15">Tech Packs, Measurements & BOMs</span>
+              <span class="px-3 py-1.5 rounded-pill bg-cream-warm text-espresso font-mono text-xs font-semibold border border-oxblood/15">Knit Gauge Programming</span>
+              <span class="px-3 py-1.5 rounded-pill bg-cream-warm text-espresso font-mono text-xs font-semibold border border-oxblood/15">FOB Costing & Sourcing</span>
+            </div>
+          </div>
+
+          <!-- Phase 2 PDF / Lookbook Vault Placeholder -->
+          <div class="bento-oxblood p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-oxblood-muted uppercase">PHASE 2 PDF EMBED VAULT</span>
+              <span class="w-2 h-2 rounded-full bg-cream-ivory"></span>
+            </div>
+            <h3 class="text-lg font-bold text-cream-ivory">Downloadable Lookbooks & Tech Packs</h3>
+            <div class="asset-slot dark-slot rounded-2xl p-4 text-center" data-slot-name="PDF Portfolio & Tech Pack Bundle">
+              <p class="font-mono text-[11px] text-cream-ivory">[ DROP PDF DOCUMENTS IN PHASE 2 ]</p>
+              <p class="text-xs text-oxblood-muted mt-1">1. Official Resume PDF • 2. Master Lookbook PDF • 3. Sample BOM Sheet</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Hiring Manager Contact Bento -->
+      <div class="bento-card p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-2">
+            <span class="font-mono text-xs font-bold text-oxblood uppercase">DIRECT STUDIO INQUIRY</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso">Schedule a Portfolio Walkthrough</h2>
+            <p class="text-xs sm:text-sm text-espresso/80 leading-relaxed">
+              Available for Creative Head, Senior Knitwear Designer, and Product Lead roles with luxury streetwear houses, contemporary labels, and global fashion groups.
+            </p>
+          </div>
+          <form onsubmit="handleContactSubmit(event)" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <input type="text" required placeholder="Your Name / Brand (e.g., DZ Commune)" class="px-4 py-3 rounded-2xl bg-cream-warm/80 border border-oxblood/20 text-sm text-espresso placeholder:text-espresso/50 focus:outline-none focus:border-oxblood">
+            <input type="email" required placeholder="Work Email Address" class="px-4 py-3 rounded-2xl bg-cream-warm/80 border border-oxblood/20 text-sm text-espresso placeholder:text-espresso/50 focus:outline-none focus:border-oxblood">
+            <input type="text" placeholder="Role / Capsule Inquiry (e.g., Creative Lead / Knitwear)" class="sm:col-span-2 px-4 py-3 rounded-2xl bg-cream-warm/80 border border-oxblood/20 text-sm text-espresso placeholder:text-espresso/50 focus:outline-none focus:border-oxblood">
+            <button type="submit" class="sm:col-span-2 py-3.5 px-6 rounded-pill bg-oxblood text-cream-ivory font-bold text-sm hover:bg-oxblood-dark transition shadow-md">
+              Send Interview / Portfolio Request →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =====================================================================
+         FOOTER & PHASE 2 INTERACTIVE ASSET PREVIEW CONTROLLER
+    ====================================================================== -->
+    <footer class="mt-12 pt-6 border-t border-oxblood/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espresso/85">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-8 rounded-full bg-oxblood text-cream-ivory font-bold flex items-center justify-center text-xs">CA</span>
+        <div>
+          <p class="font-bold text-espresso">Chahat Aneja | Creative Head & Knitwear Specialist</p>
+          <p class="font-mono text-[11px] text-espresso/70">NIFT Graduate • Streetwear, Contemporary & Luxury Knitwear Portfolio</p>
+        </div>
+      </div>
+
+      <!-- Phase 2 Interactive Slot Tester Toggle -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="phase2-toggle-btn" onclick="togglePhase2Mode()" class="px-4 py-2 rounded-pill bg-cream-surface text-espresso border border-oxblood/25 font-mono text-[11px] font-semibold hover:bg-oxblood hover:text-cream-ivory transition shadow-sm">
+          ✦ Phase 2: Test Image Drop Mode (OFF)
+        </button>
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-3.5 py-2 rounded-pill bg-oxblood text-cream-ivory font-mono text-[11px] font-semibold hover:bg-oxblood-dark transition">
+          ↑ Top
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Hidden File Input for Phase 2 Local Image Previewing -->
+  <input type="file" id="phase2-file-input" accept="image/*" class="hidden" />
+
+
+  <!-- =====================================================================
+       MODAL 1: TECH PACK & BOM SPEC INSPECTOR MODAL
+  ====================================================================== -->
+  <div id="techpack-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/75 backdrop-blur-sm">
+    <div class="bg-cream-surface text-espresso rounded-[28px] max-w-2xl w-full p-6 sm:p-8 border-2 border-oxblood shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-oxblood/15">
+        <div>
+          <span id="modal-tag" class="font-mono text-[11px] font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">SPECIFICATION SHEET</span>
+          <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-espresso mt-2">Collection Tech Pack</h3>
+        </div>
+        <button onclick="closeTechPackModal()" class="w-9 h-9 rounded-full bg-oxblood/10 text-oxblood hover:bg-oxblood hover:text-cream-ivory flex items-center justify-center font-bold transition">✕</button>
+      </div>
+
+      <div id="modal-body" class="mt-5 space-y-4 text-xs sm:text-sm">
+        <!-- Populated dynamically via JS -->
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-oxblood/15 flex flex-wrap items-center justify-between gap-3">
+        <span class="font-mono text-[11px] text-espresso/70">PHASE 2 READY: PDF TECH PACK EMBED SLOT</span>
+        <button onclick="closeTechPackModal()" class="px-5 py-2.5 rounded-pill bg-oxblood text-cream-ivory font-bold text-xs hover:bg-oxblood-dark transition">
+          Close Spec Sheet
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================================
+       MODAL 2: QUICK SEARCH / COLLECTION & GSM FILTER MODAL
+  ====================================================================== -->
+  <div id="search-modal" class="fixed inset-0 z-50 hidden items-start justify-center pt-20 p-4 bg-espresso/75 backdrop-blur-sm">
+    <div class="bg-cream-surface text-espresso rounded-[28px] max-w-xl w-full p-5 sm:p-6 border-2 border-oxblood shadow-2xl">
+      <div class="flex items-center gap-3 pb-3 border-b border-oxblood/15">
+        <svg class="w-5 h-5 text-oxblood shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input id="quick-search-input" type="text" oninput="filterSearchResults(this.value)" placeholder="Search collections, GSM, Suvin, DZ Commune, F1, Lyle & Scott..." class="w-full bg-transparent text-sm font-medium text-espresso placeholder:text-espresso/50 focus:outline-none">
+        <button onclick="closeSearchModal()" class="text-xs font-mono px-2.5 py-1 rounded-pill bg-oxblood/10 text-oxblood font-bold">ESC</button>
+      </div>
+      <div id="search-results-list" class="mt-4 space-y-2 max-h-72 overflow-y-auto">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =====================================================================
+       JAVASCRIPT: SPA ROUTING, AMBIENT CANVAS, TECH SPECS & PHASE 2 TOOLS
+  ====================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. MULTI-PAGE CATEGORY ROUTER
+    // -----------------------------------------------------------------------
+    const validViews = ['overview', 'streetwear', 'contemporary', 'merchandise', 'cv-specs'];
+
+    function navigateTo(viewId, updateHash = true) {
+      const targetView = validViews.includes(viewId) ? viewId : 'overview';
+
+      document.querySelectorAll('.portfolio-view').forEach(section => {
+        section.classList.add('hidden');
+      });
+
+      const activeSection = document.getElementById(`view-${targetView}`);
+      if (activeSection) {
+        activeSection.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.nav-pill-item').forEach(btn => {
+        if (btn.dataset.nav === targetView) {
+          btn.classList.add('bg-cream-ivory/15');
+        } else {
+          btn.classList.remove('bg-cream-ivory/15');
+        }
+      });
+
+      if (updateHash) {
+        history.replaceState(null, '', `#${targetView}`);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      initScrollReveal();
+    }
+
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (validViews.includes(hash)) {
+        navigateTo(hash, false);
+      }
+    });
+
+
+    // -----------------------------------------------------------------------
+    // 2. AMBIENT KINETIC TEXTILE WEAVE & SCROLL-PARALLAX BACKGROUND CANVAS
+    // -----------------------------------------------------------------------
+    function initTextileCanvas() {
+      const canvas = document.getElementById('textile-bg-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      let scrollY = window.scrollY || 0;
+      let tick = 0;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      window.addEventListener('scroll', () => {
+        scrollY = window.scrollY || 0;
+      }, { passive: true });
+
+      function drawWeave() {
+        ctx.clearRect(0, 0, width, height);
+        tick += 0.008;
+
+        const spacing = 46;
+        const parallaxOffset = (scrollY * 0.12) % spacing;
+
+        // Subtle warp & weft textile threads in Oxblood & Cream
+        ctx.lineWidth = 1;
+        for (let y = -spacing; y < height + spacing; y += spacing) {
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(82, 18, 22, 0.08)';
+          for (let x = 0; x <= width; x += 24) {
+            const wave = Math.sin(x * 0.006 + tick + y * 0.02) * 4;
+            const py = y + parallaxOffset + wave;
+            if (x === 0) ctx.moveTo(x, py);
+            else ctx.lineTo(x, py);
+          }
+          ctx.stroke();
+        }
+
+        for (let x = -spacing; x < width + spacing; x += spacing * 1.5) {
+          ctx.beginPath();
+          ctx.strokeStyle = 'rgba(246, 237, 224, 0.16)';
+          for (let y = 0; y <= height; y += 24) {
+            const wave = Math.cos(y * 0.006 - tick + x * 0.02) * 3.5;
+            const px = x + wave;
+            if (y === 0) ctx.moveTo(px, y);
+            else ctx.lineTo(px, y);
+          }
+          ctx.stroke();
+        }
+
+        requestAnimationFrame(drawWeave);
+      }
+
+      drawWeave();
+    }
+
+
+    // -----------------------------------------------------------------------
+    // 3. INTERSECTION OBSERVER FOR STAGGERED BENTO REVEALS & METRIC COUNT-UP
+    // -----------------------------------------------------------------------
+    function animateCounter(el) {
+      if (el.dataset.animated === 'true') return;
+      el.dataset.animated = 'true';
+
+      const target = parseInt(el.dataset.target, 10) || 0;
+      const suffix = el.dataset.suffix || '';
+      const duration = 1400;
+      const startTime = performance.now();
+
+      function step(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Ease-out cubic for smooth deceleration into final number
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const currentVal = Math.round(eased * target);
+        el.textContent = `${currentVal}${suffix}`;
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.textContent = `${target}${suffix}`;
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function initMetricCounters() {
+      const metricsContainer = document.getElementById('overview-metrics-grid');
+      if (!metricsContainer) return;
+
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.querySelectorAll('.metric-counter').forEach(counter => {
+              animateCounter(counter);
+            });
+            counterObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+
+      counterObserver.observe(metricsContainer);
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.add('is-visible');
+            }, idx * 75);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+    }
+
+
+    // -----------------------------------------------------------------------
+    // 4. TECH PACK & BOM SPECIFICATION MODAL DATA
+    // -----------------------------------------------------------------------
+    const techPackDatabase = {
+      'dz-commune': {
+        tag: 'STREETWEAR • COLLECTION EXTENSION',
+        title: 'DZ Commune: Extraterrestrial Perspective Graphic Tee Spec',
+        specs: [
+          { label: 'Concept & Narrative', value: 'Extension of DZ Commune\'s existing collection, exploring individuality, self-expression, and the human experience through an extraterrestrial lens' },
+          { label: 'Core Fabric', value: 'Heavyweight 100% Combed Cotton Single Jersey with Enzyme Bio-Wash finish' },
+          { label: 'Silhouette Block', value: 'Oversized Boxy Drop-Shoulder with high-tension 1x1 ribbed crew collar' },
+          { label: 'Print & Surface', value: 'Multi-pass screenprint & tactile puff ink details with custom woven neck label' }
+        ]
+      },
+      'ware11-f1': {
+        tag: 'STREETWEAR • MOTORSPORT CAPSULE',
+        title: 'Ware11: Formula 1 Tee Collection Spec',
+        specs: [
+          { label: 'Collection Architecture', value: '5 Dedicated Driver Graphic Tees, each celebrating 1 iconic F1 driver' },
+          { label: 'Graphic Storytelling', value: 'Combines each driver\'s team radio signal, famous quote, signature circuit, race car, helmet livery & iconic pose' },
+          { label: 'Fabric & Construction', value: 'Heavyweight Single Jersey with dropped shoulders, twin-needle hems & reinforced collar tape' },
+          { label: 'Artwork Execution', value: 'High-detail halftone & spot-color screenprinting with custom neck & hem labels' }
+        ]
+      },
+      'lekka-merch': {
+        tag: 'MERCHANDISE • BRAND PROJECT',
+        title: 'Lekka: Custom Brand Graphic Tee Spec Sheet',
+        specs: [
+          { label: 'Client & Deliverable', value: 'Bespoke Graphic T-Shirt designed for Lekka' },
+          { label: 'Fabrication', value: 'Combed Cotton Single Jersey selected for crisp print clarity and soft drape' },
+          { label: 'Graphic Execution', value: 'Custom brand artwork with Pantone-matched screenprint inks and placement CADs' }
+        ]
+      },
+      'agam-ss26': {
+        tag: 'CONTEMPORARY • S/S 2026',
+        title: 'House of Agam: S/S \'26 "Olai" Collection Overview',
+        specs: [
+          { label: 'Theme & Cultural Inspiration', value: 'Olai: Rooted in South Indian palm-leaf craft and cultural heritage, translated into timeless contemporary silhouettes' },
+          { label: 'Luxury Fibre R&D', value: 'Long-staple Suvin Cotton, Lyocell, Bamboo & Hemp blends engineered for tropical luxury climates' },
+          { label: 'Fit Studies', value: 'Calibrated across 15+ international menswear brands for precision chest, shoulder & drape balance' },
+          { label: 'Attached Deliverables', value: 'S/S \'26 Lookbook PDF, Complete Tech Packs PDF & Mood Boards PDF' }
+        ]
+      },
+      'agam-aw26': {
+        tag: 'CONTEMPORARY • A/W 2026',
+        title: 'House of Agam: A/W \'26 "Neelakurinji" Collection Overview',
+        specs: [
+          { label: 'Theme & Cultural Inspiration', value: 'Neelakurinji: Inspired by the rare twelve-year botanical bloom of South India\'s Western Ghats' },
+          { label: 'Assortment Size', value: '14 Engineered Menswear Styles + Coordinated Womenswear Shawl-Drape Knitwear for Indian Tier-1 retail' },
+          { label: 'Attached Deliverables', value: 'Complete A/W \'26 Tech Packs PDF & Mood Boards / Range Architecture PDF' }
+        ]
+      },
+      'lyle-brother': {
+        tag: 'CONTEMPORARY • LYLE & SCOTT MINI COLLECTION 01',
+        title: 'Lyle & Scott: "Brother & Me" Menswear & Kidswear Spec',
+        specs: [
+          { label: 'Collection Concept', value: 'Brother & Me: Coordinated twinning sets designed for a male adult and a male child' },
+          { label: 'Brand Alignment', value: 'Built around Lyle & Scott\'s Scottish knitwear heritage, signature textures, and timeless proportions' },
+          { label: 'Attached Deliverables', value: 'Lookbook PDF, Flat Sketches PDF & Cost Sheets PDF' }
+        ]
+      },
+      'lyle-elements': {
+        tag: 'CONTEMPORARY • LYLE & SCOTT MINI COLLECTION 02',
+        title: 'Lyle & Scott: "5 Elements of Life" Womenswear Spec',
+        specs: [
+          { label: 'Collection Concept', value: '5 Elements of Life: A womenswear capsule where each garment represents one of the five natural elements' },
+          { label: 'Commercial Milestone', value: 'Achieved a 68% selection rate by Lyle & Scott, with selected pieces requested at head office for further review' },
+          { label: 'Attached Deliverables', value: 'Lookbook PDF, Flat Sketches PDF & Cost Sheets PDF' }
+        ]
+      }
+    };
+
+    function openPdfDocument(docTitle, fileName) {
+      document.getElementById('modal-tag').textContent = 'PDF DOCUMENT VIEWER • PHASE 2 READY';
+      document.getElementById('modal-title').textContent = docTitle;
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="bg-cream-warm/80 rounded-2xl p-5 border border-oxblood/15 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs font-bold text-oxblood">FILE SLOT: ${fileName}</span>
+            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-pill bg-oxblood text-cream-ivory">READY TO LINK</span>
+          </div>
+          <p class="text-xs sm:text-sm text-espresso/85 leading-relaxed">
+            This dedicated document card is wired for <strong>${docTitle}</strong>. Once you share or drop your PDF file in Phase 2, clicking this card will open and preview the full PDF directly.
+          </p>
+        </div>
+      `;
+
+      const modal = document.getElementById('techpack-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTechPackModal() {
+      const modal = document.getElementById('techpack-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+
+    // -----------------------------------------------------------------------
+    // 5. QUICK SEARCH INDEX MODAL
+    // -----------------------------------------------------------------------
+    const searchIndex = [
+      { title: 'DZ Commune: Extraterrestrial Perspective Graphic Tee', sub: 'Streetwear • Collection Extension • Individuality & Self-Expression', target: 'streetwear' },
+      { title: 'Ware11: Formula 1 Tee Collection', sub: 'Streetwear • 5 Drivers • Radio Signal, Quote, Track, Car, Helmet & Pose', target: 'streetwear' },
+      { title: 'Lekka: Custom Brand Graphic Tee', sub: 'Merchandise • Bespoke Artwork & Print Execution', target: 'merchandise' },
+      { title: 'House of Agam: S/S \'26 "Olai" Collection', sub: 'Contemporary • South Indian Heritage • Lookbook, Tech Packs & Mood Boards', target: 'contemporary' },
+      { title: 'House of Agam: A/W \'26 "Neelakurinji" Collection', sub: 'Contemporary • 14-Style Tier-1 Luxury & Shawl Drape • Tech Packs', target: 'contemporary' },
+      { title: 'Lyle & Scott: "Brother & Me" Collection', sub: 'Contemporary • Menswear & Kidswear Twinning • Lookbook, Flats & Cost Sheets', target: 'contemporary' },
+      { title: 'Lyle & Scott: "5 Elements of Life" Womenswear Collection', sub: 'Contemporary • 68% Brand Selection Rate • Lookbook, Flats & Cost Sheets', target: 'contemporary' },
+      { title: 'Chahat Aneja | Full CV, NIFT Credentials & Tech Vault', sub: 'CV & Specs • Co-Creative Product Lead @ House of Agam', target: 'cv-specs' }
+    ];
+
+    function openSearchModal() {
+      const modal = document.getElementById('search-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const input = document.getElementById('quick-search-input');
+      input.value = '';
+      filterSearchResults('');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeSearchModal() {
+      const modal = document.getElementById('search-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function filterSearchResults(query) {
+      const q = query.toLowerCase().trim();
+      const filtered = searchIndex.filter(item =>
+        item.title.toLowerCase().includes(q) || item.sub.toLowerCase().includes(q)
+      );
+
+      const listEl = document.getElementById('search-results-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-espresso/60 py-4 text-center font-mono">No matching collections or specs found.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <button onclick="closeSearchModal(); navigateTo('${item.target}');" class="w-full text-left p-3.5 rounded-2xl bg-cream-warm/65 hover:bg-oxblood hover:text-cream-ivory transition group border border-oxblood/10">
+          <div class="text-sm font-bold">${item.title}</div>
+          <div class="text-[11px] font-mono opacity-75 mt-0.5">${item.sub}</div>
+        </button>
+      `).join('');
+    }
+
+    // Close modals on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeTechPackModal();
+        closeSearchModal();
+      }
+    });
+
+
+    // -----------------------------------------------------------------------
+    // 6. PHASE 2 INTERACTIVE ASSET SLOT UPLOAD TESTER
+    // -----------------------------------------------------------------------
+    let phase2ModeActive = false;
+    let activeSlotElement = null;
+
+    function togglePhase2Mode() {
+      phase2ModeActive = !phase2ModeActive;
+      document.body.classList.toggle('phase2-edit-mode', phase2ModeActive);
+
+      const btn = document.getElementById('phase2-toggle-btn');
+      if (phase2ModeActive) {
+        btn.textContent = '✦ Phase 2: Test Image Drop Mode (ON: Click Any Box)';
+        btn.classList.add('bg-oxblood', 'text-cream-ivory');
+        showToast('Phase 2 Preview Active: Click any placeholder frame to test uploading an image.');
+      } else {
+        btn.textContent = '✦ Phase 2: Test Image Drop Mode (OFF)';
+        btn.classList.remove('bg-oxblood', 'text-cream-ivory');
+        showToast('Phase 2 Preview Mode turned off.');
+      }
+    }
+
+    // Attach click handlers to all placeholder slots
+    document.addEventListener('click', (e) => {
+      if (!phase2ModeActive) return;
+      const slot = e.target.closest('.asset-slot');
+      if (slot) {
+        e.stopPropagation();
+        activeSlotElement = slot;
+        document.getElementById('phase2-file-input').click();
+      }
+    });
+
+    document.getElementById('phase2-file-input').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file || !activeSlotElement) return;
+
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        activeSlotElement.style.backgroundImage = `url('${evt.target.result}')`;
+        activeSlotElement.style.backgroundSize = 'cover';
+        activeSlotElement.style.backgroundPosition = 'center';
+        activeSlotElement.style.borderStyle = 'solid';
+        showToast(`Preview loaded into "${activeSlotElement.dataset.slotName || 'Asset Slot'}"`);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+
+    // -----------------------------------------------------------------------
+    // 7. CLIPBOARD COPY, CONTACT FORM & TOAST UTILITIES
+    // -----------------------------------------------------------------------
+    function copyPortfolioUrl() {
+      const tempInput = document.createElement('input');
+      tempInput.value = window.location.href;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Portfolio link copied to clipboard!');
+      } catch (err) {
+        showToast('Ready to share: Chahat Aneja Portfolio');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Thank you! Your interview & portfolio request has been logged.');
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+
+      banner.classList.remove('translate-y-24', 'opacity-0');
+      banner.classList.add('translate-y-0', 'opacity-100');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('translate-y-24', 'opacity-0');
+        banner.classList.remove('translate-y-0', 'opacity-100');
+      }, 3400);
+    }
+
+
+    // -----------------------------------------------------------------------
+    // 8. INITIALIZE ON WINDOW LOAD
+    // -----------------------------------------------------------------------
+    // 8. LEKKA INSTAGRAM CAROUSEL AUTO-PLAY (2 SECONDS) & MANUAL CONTROLS
+    // -----------------------------------------------------------------------
+    let overviewCoverIndex = 0;
+    const overviewCoverTitles = [
+      '01. DZ COMMUNE',
+      '02. WARE11',
+      '03. HOUSE OF AGAM',
+      '04. LYLE & SCOTT',
+      '05. LEKKA'
+    ];
+    let overviewCoverTimer = null;
+
+    function updateOverviewCoverUI() {
+      const track = document.getElementById('overview-covers-track');
+      const label = document.getElementById('overview-cover-label');
+      const dotsContainer = document.getElementById('overview-cover-dots');
+      if (!track || !dotsContainer) return;
+
+      track.style.transform = `translateX(-${overviewCoverIndex * 100}%)`;
+      if (label) label.textContent = overviewCoverTitles[overviewCoverIndex];
+
+      const dots = dotsContainer.querySelectorAll('button');
+      dots.forEach((dot, idx) => {
+        if (idx === overviewCoverIndex) {
+          dot.className = 'w-4 h-1.5 rounded-full bg-oxblood transition-all';
+        } else {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-oxblood/30 transition-all';
+        }
+      });
+    }
+
+    function moveOverviewCover(step) {
+      overviewCoverIndex = (overviewCoverIndex + step + overviewCoverTitles.length) % overviewCoverTitles.length;
+      updateOverviewCoverUI();
+      restartOverviewCoverAutoPlay();
+    }
+
+    function goToOverviewCover(index) {
+      overviewCoverIndex = index;
+      updateOverviewCoverUI();
+      restartOverviewCoverAutoPlay();
+    }
+
+    function restartOverviewCoverAutoPlay() {
+      if (overviewCoverTimer) clearInterval(overviewCoverTimer);
+      overviewCoverTimer = setInterval(() => {
+        overviewCoverIndex = (overviewCoverIndex + 1) % overviewCoverTitles.length;
+        updateOverviewCoverUI();
+      }, 2800);
+    }
+
+    let lekkaSlideIndex = 0;
+    const totalLekkaSlides = 4;
+    let lekkaCarouselTimer = null;
+
+    function updateLekkaCarouselUI() {
+      const track = document.getElementById('lekka-carousel-track');
+      const dotsContainer = document.getElementById('lekka-carousel-dots');
+      if (!track || !dotsContainer) return;
+
+      track.style.transform = `translateX(-${lekkaSlideIndex * 100}%)`;
+
+      const dots = dotsContainer.querySelectorAll('button');
+      dots.forEach((dot, idx) => {
+        if (idx === lekkaSlideIndex) {
+          dot.className = 'w-2 h-2 rounded-full bg-sky-500 transition-all';
+        } else {
+          dot.className = 'w-1.5 h-1.5 rounded-full bg-neutral-300 transition-all';
+        }
+      });
+    }
+
+    function moveLekkaSlide(step) {
+      lekkaSlideIndex = (lekkaSlideIndex + step + totalLekkaSlides) % totalLekkaSlides;
+      updateLekkaCarouselUI();
+      restartLekkaAutoPlay();
+    }
+
+    function goToLekkaSlide(index) {
+      lekkaSlideIndex = index;
+      updateLekkaCarouselUI();
+      restartLekkaAutoPlay();
+    }
+
+    function restartLekkaAutoPlay() {
+      if (lekkaCarouselTimer) clearInterval(lekkaCarouselTimer);
+      lekkaCarouselTimer = setInterval(() => {
+        lekkaSlideIndex = (lekkaSlideIndex + 1) % totalLekkaSlides;
+        updateLekkaCarouselUI();
+      }, 2000);
+    }
+
+
+    // -----------------------------------------------------------------------
+    // 9. INITIALIZE ON WINDOW LOAD
+    // -----------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      initTextileCanvas();
+      initScrollReveal();
+      initMetricCounters();
+      restartOverviewCoverAutoPlay();
+      restartLekkaAutoPlay();
+
+      const initialHash = window.location.hash.replace('#', '');
+      navigateTo(initialHash || 'overview', false);
+    });
+  </script>
+</body>
+</html>
