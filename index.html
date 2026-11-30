@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chahat Aneja | Creative Head & Knitwear Specialist Portfolio</title>
-  
+
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Custom Tailwind Configuration & Design Tokens -->
   <script>
     tailwind.config = {
@@ -126,7 +126,7 @@
       box-shadow: 0 24px 48px -10px rgba(35, 18, 19, 0.38);
     }
 
-    /* Reference Image Thick 12px Oxblood Framed Bento */
+    /* Thick 12px Oxblood Framed Bento */
     .bento-framed-oxblood {
       background-color: var(--bg-cream);
       border: 12px solid var(--bg-oxblood);
@@ -152,40 +152,18 @@
       transform: translateY(0) scale(1);
     }
 
-    /* Phase 2 Asset Placeholder Dropzones */
+    /* Asset Frame Styling */
     .asset-slot {
       position: relative;
-      background-image: 
-        linear-gradient(45deg, rgba(82, 18, 22, 0.04) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(82, 18, 22, 0.04) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(82, 18, 22, 0.04) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(82, 18, 22, 0.04) 75%);
-      background-size: 24px 24px;
-      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
-      border: 1.5px dashed rgba(82, 18, 22, 0.32);
+      background-color: #E5D5C0;
+      border: 1px solid rgba(82, 18, 22, 0.18);
       transition: all 0.25s ease;
       overflow: hidden;
     }
 
     .asset-slot.dark-slot {
-      background-image: 
-        linear-gradient(45deg, rgba(246, 237, 224, 0.05) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(246, 237, 224, 0.05) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(246, 237, 224, 0.05) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(246, 237, 224, 0.05) 75%);
-      border-color: rgba(246, 237, 224, 0.3);
-    }
-
-    body.phase2-edit-mode .asset-slot {
-      cursor: pointer;
-      border-style: solid;
-      border-width: 2px;
-      border-color: #521216;
-      box-shadow: inset 0 0 0 3px rgba(82, 18, 22, 0.12);
-    }
-
-    body.phase2-edit-mode .asset-slot:hover {
-      background-color: rgba(82, 18, 22, 0.08);
+      background-color: #3B0B0E;
+      border-color: rgba(246, 237, 224, 0.22);
     }
 
     /* Hide scrollbar for horizontal pill nav on mobile */
@@ -229,7 +207,7 @@
   <!-- Ambient Kinetic Weave & Scroll-Parallax Canvas -->
   <canvas id="textile-bg-canvas"></canvas>
 
-  <!-- Toast Notification Banner (No alert() used) -->
+  <!-- Toast Notification Banner -->
   <div id="toast-banner" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-oxblood text-cream-ivory px-5 py-3.5 rounded-pill shadow-2xl border border-cream-ivory/20 flex items-center gap-3 text-sm font-medium">
       <span class="w-2.5 h-2.5 rounded-full bg-cream-ivory animate-pulse"></span>
@@ -243,7 +221,7 @@
     <!-- TOP FLOATING PILL NAVIGATION BAR -->
     <header class="sticky top-4 z-40 mb-7">
       <nav aria-label="Primary Portfolio Navigation" class="bg-oxblood text-cream-ivory rounded-pill px-3 sm:px-4 py-2.5 shadow-[0_14px_34px_rgba(35,18,19,0.28)] border border-cream-ivory/15 flex items-center justify-between gap-2">
-        
+
         <!-- Left Circular Home Button -->
         <button onclick="navigateTo('overview')" title="Portfolio Overview" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full border border-cream-ivory/45 flex items-center justify-center shrink-0 hover:bg-cream-ivory hover:text-oxblood transition-colors duration-200 focus:outline-none">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -298,7 +276,7 @@
         <!-- Main Hero Showcase Frame -->
         <div class="asset-slot relative w-full h-[360px] sm:h-[460px] md:h-[520px] rounded-[22px] bg-cream-warm flex flex-col justify-between p-4 sm:p-6 overflow-hidden" data-slot-name="Hero Editorial Campaign Banner (16:9)">
           <img src="asset-images/hero%20portrait.jpg" data-fallback-label="HERO EDITORIAL CAMPAIGN PORTRAIT • 16:9" data-fallback-sub="Chahat Aneja • Creative Head & Knitwear Specialist" alt="Hero Editorial Campaign Portrait" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
-          
+
           <!-- Top Status Pill Inside Frame -->
           <div class="flex flex-wrap items-center justify-between gap-2 z-10">
             <span class="bg-cream-surface/90 backdrop-blur-md text-espresso font-mono text-[11px] uppercase tracking-wider px-3.5 py-1.5 rounded-pill border border-oxblood/20 font-medium">
@@ -322,7 +300,7 @@
 
         <!-- Bottom Grid Inside Hero Card: Swatch Inset + Designer Intro -->
         <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          
+
           <!-- Swatch Inset Box -->
           <div class="lg:col-span-5">
             <div class="asset-slot dark-slot relative h-44 sm:h-48 rounded-[22px] bg-oxblood text-cream-ivory p-4 flex flex-col justify-between overflow-hidden" data-slot-name="Fabric Swatch & Fit Detail Inset">
@@ -356,69 +334,64 @@
 
       <!-- SPLIT BENTO ROW (Left Moving Collection Cover Showcase + Right Dark Oxblood Profile/Metrics Card) -->
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 reveal-item">
-        
+
         <!-- Left Bento Card: Auto-Cycling Collection Covers Showcase (5 cols) -->
         <div class="lg:col-span-5 bento-card p-4 sm:p-5 flex flex-col justify-between">
           <div class="relative w-full h-[380px] sm:h-[440px] rounded-[22px] bg-cream-warm overflow-hidden select-none">
             <div id="overview-covers-track" class="flex w-full h-full transition-transform duration-500 ease-out">
-              
-              <!-- Cover 1: DZ Commune -->
-              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-surface overflow-hidden" data-slot-name="Overview Cover 01: DZ Commune">
-                <img src="asset-images/dz%20cover%201%20on%20pg%201.jpg" onerror="if(!this.dataset.tried){this.dataset.tried='png';this.src='asset-images/dz%20cover%201%20on%20pg%201.png';}else if(this.dataset.tried==='png'){this.dataset.tried='jpeg';this.src='asset-images/dz%20cover%201%20on%20pg%201.jpeg';}" data-fallback-label="01. DZ COMMUNE" data-fallback-sub="Extraterrestrial Perspective Graphic Tee" alt="DZ Commune Collection Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+
+              <!-- Slide 1: DZ Commune -->
+              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-surface overflow-hidden" data-slot-name="Overview Slide 01: DZ Commune">
+                <img src="asset-images/dz%20cover%201%20on%20pg%201.jpg" onerror="if(!this.dataset.tried){this.dataset.tried='png';this.src='asset-images/dz%20cover%201%20on%20pg%201.png';}else if(this.dataset.tried==='png'){this.dataset.tried='jpeg';this.src='asset-images/dz%20cover%201%20on%20pg%201.jpeg';}" data-fallback-label="01. DZ COMMUNE" data-fallback-sub="Extraterrestrial Perspective Graphic Tee" alt="DZ Commune Collection" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
                 <div class="w-full flex items-center justify-between z-10">
                   <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold shadow-sm">01 / 05 • STREETWEAR</span>
-                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-espresso font-semibold shadow-sm">COVER 01</span>
                 </div>
                 <span class="font-mono text-[10px] px-3 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-oxblood font-semibold shadow-sm z-10">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
               </div>
 
-              <!-- Cover 2: Ware11 (.png) -->
-              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-surface overflow-hidden" data-slot-name="Overview Cover 02: Ware11">
-                <img src="asset-images/ware11%20cover%202%20pg1.png" data-fallback-label="02. WARE11 F1 CAPSULE" data-fallback-sub="5 Iconic Formula 1 Driver Graphic Tees" alt="Ware11 Formula 1 Capsule Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+              <!-- Slide 2: Ware11 -->
+              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-surface overflow-hidden" data-slot-name="Overview Slide 02: Ware11">
+                <img src="asset-images/ware11%20cover%202%20pg1.png" data-fallback-label="02. WARE11 F1 CAPSULE" data-fallback-sub="5 Iconic Formula 1 Driver Graphic Tees" alt="Ware11 Formula 1 Capsule" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
                 <div class="w-full flex items-center justify-between z-10">
                   <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold shadow-sm">02 / 05 • STREETWEAR</span>
-                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-espresso font-semibold shadow-sm">COVER 02</span>
                 </div>
                 <span class="font-mono text-[10px] px-3 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-oxblood font-semibold shadow-sm z-10">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
               </div>
 
-              <!-- Cover 3: House of Agam (.jpg) -->
-              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-warm overflow-hidden" data-slot-name="Overview Cover 03: House of Agam">
-                <img src="asset-images/agam%20cover%203%20on%20pg1.jpg" data-fallback-label="03. HOUSE OF AGAM" data-fallback-sub="S/S '26 & A/W '26 Contemporary Luxury" alt="House of Agam Collections Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+              <!-- Slide 3: House of Agam -->
+              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-warm overflow-hidden" data-slot-name="Overview Slide 03: House of Agam">
+                <img src="asset-images/agam%20cover%203%20on%20pg1.jpg" data-fallback-label="03. HOUSE OF AGAM" data-fallback-sub="S/S '26 & A/W '26 Contemporary Luxury" alt="House of Agam Collections" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
                 <div class="w-full flex items-center justify-between z-10">
                   <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold shadow-sm">03 / 05 • CONTEMPORARY</span>
-                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-espresso font-semibold shadow-sm">COVER 03</span>
                 </div>
                 <span class="font-mono text-[10px] px-3 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-oxblood font-semibold shadow-sm z-10">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
               </div>
 
-              <!-- Cover 4: Lyle & Scott -->
-              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-surface overflow-hidden" data-slot-name="Overview Cover 04: Lyle & Scott">
-                <img src="asset-images/lyle%20cover%204%20on%20pg%201.jpg" onerror="if(!this.dataset.tried){this.dataset.tried='png';this.src='asset-images/lyle%20cover%204%20on%20pg%201.png';}else if(this.dataset.tried==='png'){this.dataset.tried='jpeg';this.src='asset-images/lyle%20cover%204%20on%20pg%201.jpeg';}else if(this.dataset.tried==='jpeg'){this.dataset.tried='heic';this.src='asset-images/lyle%20cover%204%20on%20pg%201.HEIC';}" data-fallback-label="04. LYLE & SCOTT" data-fallback-sub="Brother & Me Menswear & Kidswear Twinning" alt="Lyle & Scott Collections Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+              <!-- Slide 4: Lyle & Scott -->
+              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-surface overflow-hidden" data-slot-name="Overview Slide 04: Lyle & Scott">
+                <img src="asset-images/lyle%20cover%204%20on%20pg%201.jpg" onerror="if(!this.dataset.tried){this.dataset.tried='png';this.src='asset-images/lyle%20cover%204%20on%20pg%201.png';}else if(this.dataset.tried==='png'){this.dataset.tried='jpeg';this.src='asset-images/lyle%20cover%204%20on%20pg%201.jpeg';}else if(this.dataset.tried==='jpeg'){this.dataset.tried='heic';this.src='asset-images/lyle%20cover%204%20on%20pg%201.HEIC';}" data-fallback-label="04. LYLE & SCOTT" data-fallback-sub="Brother & Me Menswear & Kidswear Twinning" alt="Lyle & Scott Collections" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
                 <div class="w-full flex items-center justify-between z-10">
                   <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold shadow-sm">04 / 05 • CONTEMPORARY</span>
-                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-espresso font-semibold shadow-sm">COVER 04</span>
                 </div>
                 <span class="font-mono text-[10px] px-3 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-oxblood font-semibold shadow-sm z-10">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
               </div>
 
-              <!-- Cover 5: Lekka (.jpeg) -->
-              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-warm overflow-hidden" data-slot-name="Overview Cover 05: Lekka">
-                <img src="asset-images/lekka%20cover%205%20pg%201.jpeg" data-fallback-label="05. LEKKA MERCHANDISE" data-fallback-sub="Custom Brand Identity Tee & Social Content" alt="Lekka Merchandise Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+              <!-- Slide 5: Lekka -->
+              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-warm overflow-hidden" data-slot-name="Overview Slide 05: Lekka">
+                <img src="asset-images/lekka%20cover%205%20pg%201.jpeg" data-fallback-label="05. LEKKA MERCHANDISE" data-fallback-sub="Custom Brand Identity Tee & Social Content" alt="Lekka Merchandise" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
                 <div class="w-full flex items-center justify-between z-10">
                   <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold shadow-sm">05 / 05 • MERCHANDISE</span>
-                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-espresso font-semibold shadow-sm">COVER 05</span>
                 </div>
                 <span class="font-mono text-[10px] px-3 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-oxblood font-semibold shadow-sm z-10">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
               </div>
             </div>
 
             <!-- Prev / Next Navigation Buttons -->
-            <button type="button" onclick="moveOverviewCover(-1)" aria-label="Previous collection cover" class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-cream-surface/90 text-espresso border border-oxblood/20 shadow-md flex items-center justify-center hover:bg-oxblood hover:text-cream-ivory transition text-sm font-bold z-10">‹</button>
-            <button type="button" onclick="moveOverviewCover(1)" aria-label="Next collection cover" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-cream-surface/90 text-espresso border border-oxblood/20 shadow-md flex items-center justify-center hover:bg-oxblood hover:text-cream-ivory transition text-sm font-bold z-10">›</button>
+            <button type="button" onclick="moveOverviewCover(-1)" aria-label="Previous collection slide" class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-cream-surface/90 text-espresso border border-oxblood/20 shadow-md flex items-center justify-center hover:bg-oxblood hover:text-cream-ivory transition text-sm font-bold z-10">‹</button>
+            <button type="button" onclick="moveOverviewCover(1)" aria-label="Next collection slide" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-cream-surface/90 text-espresso border border-oxblood/20 shadow-md flex items-center justify-center hover:bg-oxblood hover:text-cream-ivory transition text-sm font-bold z-10">›</button>
           </div>
 
-          <!-- Bottom Status Bar & Cover Dots -->
+          <!-- Bottom Status Bar & Slide Dots -->
           <div class="mt-4 px-1 flex items-center justify-between text-xs font-mono text-espresso/80">
             <span id="overview-cover-label" class="font-semibold text-oxblood">01. DZ COMMUNE</span>
             <div id="overview-cover-dots" class="flex items-center gap-1.5">
@@ -433,7 +406,7 @@
 
         <!-- Right Bento Card: Deep Oxblood Card with Cream Inner Panel & Quantifiable Metrics (7 cols) -->
         <div class="lg:col-span-7 bento-oxblood p-5 sm:p-7 flex flex-col justify-between">
-          
+
           <!-- Inner Cream Panel -->
           <div class="bg-cream-surface text-espresso rounded-[22px] p-5 sm:p-7 shadow-inner">
             <div class="flex flex-wrap items-start justify-between gap-2">
@@ -447,7 +420,7 @@
               </a>
             </div>
 
-            <!-- Handle & Status Row -->
+            <!-- Handle & Status Row (No '+' upload button) -->
             <div class="mt-4 pt-3.5 border-t border-oxblood/15 flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-2 text-sm font-bold text-espresso">
                 <svg class="w-4 h-4 text-oxblood" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -460,9 +433,6 @@
               <div class="flex items-center gap-2 text-oxblood">
                 <button onclick="navigateTo('cv-specs')" class="p-1.5 rounded-lg hover:bg-oxblood/10 transition" title="View Tech Pack Vault">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                </button>
-                <button onclick="togglePhase2Mode()" class="p-1.5 rounded-lg hover:bg-oxblood/10 transition" title="Toggle Phase 2 Asset Upload Mode">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
                 </button>
               </div>
             </div>
@@ -545,7 +515,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          
+
           <!-- Category 01: Streetwear -->
           <article onclick="navigateTo('streetwear')" class="bento-card p-5 cursor-pointer group flex flex-col justify-between">
             <div>
@@ -553,8 +523,8 @@
                 <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">CATEGORY 01</span>
                 <span class="font-mono text-xs text-espresso/70">2 CAPSULES • 6 TEES</span>
               </div>
-              <div class="asset-slot relative h-48 rounded-[20px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center overflow-hidden" data-slot-name="Streetwear Category Cover">
-                <img src="asset-images/STREETWEAR%20COVER.png" data-fallback-label="STREETWEAR DIVISION" data-fallback-sub="DZ Commune • Ware11 F1 Capsule" alt="Streetwear Category Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
+              <div class="asset-slot relative h-48 rounded-[20px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center overflow-hidden" data-slot-name="Streetwear Category">
+                <img src="asset-images/STREETWEAR%20COVER.png" data-fallback-label="STREETWEAR DIVISION" data-fallback-sub="DZ Commune • Ware11 F1 Capsule" alt="Streetwear Category" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
               </div>
               <h3 class="text-xl font-extrabold text-espresso group-hover:text-oxblood transition-colors">Streetwear</h3>
               <p class="text-xs sm:text-sm text-espresso/80 mt-1.5 leading-relaxed">
@@ -574,8 +544,8 @@
                 <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">CATEGORY 02</span>
                 <span class="font-mono text-xs text-espresso/70">4 COLLECTIONS • 60+ SKUs</span>
               </div>
-              <div class="asset-slot relative h-48 rounded-[18px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center overflow-hidden" data-slot-name="Contemporary Category Cover">
-                <img src="asset-images/CONTEMPRORY%20COVER.jpg" data-fallback-label="CONTEMPORARY DIVISION" data-fallback-sub="House of Agam • Lyle & Scott" alt="Contemporary Category Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
+              <div class="asset-slot relative h-48 rounded-[18px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center overflow-hidden" data-slot-name="Contemporary Category">
+                <img src="asset-images/CONTEMPRORY%20COVER.jpg" data-fallback-label="CONTEMPORARY DIVISION" data-fallback-sub="House of Agam • Lyle & Scott" alt="Contemporary Category" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
               </div>
               <h3 class="text-xl font-extrabold text-espresso group-hover:text-oxblood transition-colors">Contemporary</h3>
               <p class="text-xs sm:text-sm text-espresso/80 mt-1.5 leading-relaxed">
@@ -595,8 +565,8 @@
                 <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">CATEGORY 03</span>
                 <span class="font-mono text-xs text-espresso/70">1 PROJECT • LEKKA</span>
               </div>
-              <div class="asset-slot relative h-48 rounded-[20px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center overflow-hidden" data-slot-name="Merchandise Category Cover">
-                <img src="asset-images/MERCHANDISE%20COVER.jpg" data-fallback-label="MERCHANDISE DIVISION" data-fallback-sub="Lekka Identity Tee & Social Content" alt="Merchandise Category Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
+              <div class="asset-slot relative h-48 rounded-[20px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center overflow-hidden" data-slot-name="Merchandise Category">
+                <img src="asset-images/MERCHANDISE%20COVER.jpg" data-fallback-label="MERCHANDISE DIVISION" data-fallback-sub="Lekka Identity Tee & Social Content" alt="Merchandise Category" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
               </div>
               <h3 class="text-xl font-extrabold text-espresso group-hover:text-oxblood transition-colors">Merchandise</h3>
               <p class="text-xs sm:text-sm text-espresso/80 mt-1.5 leading-relaxed">
@@ -664,7 +634,7 @@
          VIEW 1: STREETWEAR CATEGORY PAGE (#streetwear)
     ====================================================================== -->
     <section id="view-streetwear" class="portfolio-view hidden space-y-7">
-      
+
       <!-- Category Header Bento -->
       <div class="bento-oxblood p-6 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -715,7 +685,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <!-- Box 1: Lookbook -->
           <div class="lg:col-span-6 rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between">
-            <div class="asset-slot relative h-[290px] sm:h-[340px] rounded-[18px] bg-cream-warm p-5 flex flex-col justify-between text-center overflow-hidden" data-slot-name="DZ Commune Lookbook Cover">
+            <div class="asset-slot relative h-[290px] sm:h-[340px] rounded-[18px] bg-cream-warm p-5 flex flex-col justify-between text-center overflow-hidden" data-slot-name="DZ Commune Lookbook">
               <img src="asset-images/dz%20mockup.png" data-fallback-label="DZ COMMUNE MOCKUP" data-fallback-sub="Heavyweight Double Jersey & Bleached Denim Blocking" alt="DZ Commune Graphic Tee Mockup" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
               <div class="flex justify-between items-center z-10">
                 <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-3 py-1 rounded-pill border border-oxblood/20 font-semibold text-espresso">01 • LOOKBOOK &amp; MOCKUP</span>
@@ -824,7 +794,7 @@
          VIEW 2: CONTEMPORARY CATEGORY PAGE (#contemporary)
     ====================================================================== -->
     <section id="view-contemporary" class="portfolio-view hidden space-y-7">
-      
+
       <!-- Category Header Bento -->
       <div class="bento-oxblood p-6 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -878,9 +848,9 @@
         <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
           <!-- Box 1: Shared Lookbook PDF -->
           <a href="asset-pdfs/Agam%20loookbook.pdf" target="_blank" rel="noopener noreferrer" class="md:col-span-2 group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
-            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam SS26 Shared Lookbook Cover">
-              <img src="asset-images/ss26%20lookbook%20cover.jpg" data-fallback-label="S/S '26 LOOKBOOK" data-fallback-sub="Karu & Olai Campaign Editorial" alt="Unified S/S '26 Lookbook Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
-              <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">[ COVER 01 • SHARED ]</span>
+            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam SS26 Shared Lookbook">
+              <img src="asset-images/ss26%20lookbook%20cover.jpg" data-fallback-label="S/S '26 LOOKBOOK" data-fallback-sub="Karu & Olai Campaign Editorial" alt="Unified S/S '26 Lookbook" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
+              <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">[ 01 • SHARED ]</span>
               <span class="font-mono text-[10px] bg-oxblood text-cream-ivory px-2.5 py-0.5 rounded-pill font-semibold self-end z-10">LOOKBOOK PDF</span>
             </div>
             <div class="mt-3.5 pt-2 flex items-center justify-between">
@@ -894,9 +864,9 @@
 
           <!-- Box 2: Karu (Core) Tech Packs PDF -->
           <a href="asset-pdfs/HOA%20ss26%20core%20tp.pdf" target="_blank" rel="noopener noreferrer" class="md:col-span-2 group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
-            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam SS26 Karu Core Tech Packs Cover">
-              <img src="asset-images/ss26%20core%20tech%20pack%20cover.png" data-fallback-label="KARU CORE TECH PACKS" data-fallback-sub="S/S '26 CADs, BOMs & Grading" alt="Karu (Core) Tech Packs Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
-              <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">[ COVER 02 • KARU CORE ]</span>
+            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam SS26 Karu Core Tech Packs">
+              <img src="asset-images/ss26%20core%20tech%20pack%20cover.png" data-fallback-label="KARU CORE TECH PACKS" data-fallback-sub="S/S '26 CADs, BOMs & Grading" alt="Karu (Core) Tech Packs" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
+              <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">[ 02 • KARU CORE ]</span>
               <span class="font-mono text-[10px] bg-oxblood text-cream-ivory px-2.5 py-0.5 rounded-pill font-semibold self-end z-10">TECH PACKS PDF</span>
             </div>
             <div class="mt-3.5 pt-2 flex items-center justify-between">
@@ -910,7 +880,7 @@
 
           <!-- Box 3: Karu (Core) Mood Boards PDF -->
           <div onclick="openPdfDocument('House of Agam S/S 26: Karu (Core) Mood Boards PDF', 'agam-ss26-karu-moodboards.pdf')" class="md:col-span-2 group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
-            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam SS26 Karu Core Mood Board Cover">
+            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam SS26 Karu Core Mood Board">
               <img src="asset-images/ss26%20core%20moodboard.png" data-fallback-label="KARU CORE MOOD BOARD" data-fallback-sub="South Indian Architectural Palette" alt="House of Agam S/S 26 Karu Core Mood Board" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
               <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">KARU CORE</span>
               <span class="font-mono text-[10px] bg-oxblood text-cream-ivory px-2.5 py-0.5 rounded-pill font-semibold self-end z-10">MOOD BOARDS PDF</span>
@@ -926,9 +896,9 @@
 
           <!-- Box 4: Olai (Seasonal) Tech Packs PDF -->
           <a href="asset-pdfs/HOA%20ss26%20seasonal%20tp.pdf" target="_blank" rel="noopener noreferrer" class="md:col-span-3 group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
-            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam SS26 Olai Seasonal Tech Packs Cover">
-              <img src="asset-images/Olai%20tech%20pack%20cover.png" data-fallback-label="OLAI SEASONAL TECH PACKS" data-fallback-sub="Suvin Cotton, Lyocell & Linen Specs" alt="Olai (Seasonal) Tech Packs Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
-              <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">[ COVER 04 • OLAI SEASONAL ]</span>
+            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam SS26 Olai Seasonal Tech Packs">
+              <img src="asset-images/Olai%20tech%20pack%20cover.png" data-fallback-label="OLAI SEASONAL TECH PACKS" data-fallback-sub="Suvin Cotton, Lyocell & Linen Specs" alt="Olai (Seasonal) Tech Packs" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
+              <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">[ 04 • OLAI SEASONAL ]</span>
               <span class="font-mono text-[10px] bg-oxblood text-cream-ivory px-2.5 py-0.5 rounded-pill font-semibold self-end z-10">TECH PACKS PDF</span>
             </div>
             <div class="mt-3.5 pt-2 flex items-center justify-between">
@@ -942,7 +912,7 @@
 
           <!-- Box 5: Olai (Seasonal) Mood Boards PDF -->
           <div onclick="openPdfDocument('House of Agam S/S 26: Olai (Seasonal) Mood Boards PDF', 'agam-ss26-olai-moodboards.pdf')" class="md:col-span-3 group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
-            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam SS26 Olai Seasonal Mood Board Cover">
+            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam SS26 Olai Seasonal Mood Board">
               <img src="asset-images/SS26%20seasonal%20moodboard.png" data-fallback-label="OLAI SEASONAL MOOD BOARD" data-fallback-sub="Palm-Leaf Craft & Tropical Drape Study" alt="House of Agam S/S 26 Olai Seasonal Mood Board" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
               <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">OLAI SEASONAL</span>
               <span class="font-mono text-[10px] bg-oxblood text-cream-ivory px-2.5 py-0.5 rounded-pill font-semibold self-end z-10">MOOD BOARDS PDF</span>
@@ -978,8 +948,8 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <!-- Box 1 -->
           <a href="asset-pdfs/HOA%20aw26%20core%20tp.pdf" target="_blank" rel="noopener noreferrer" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
-            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam AW26 Karu Core Tech Packs Cover">
-              <img src="asset-images/aw26%20core%20tech%20pack%20cover.png" data-fallback-label="A/W '26 KARU TECH PACKS" data-fallback-sub="Core Knitwear & Tailored Specs" alt="Karu (Core) Tech Packs Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
+            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam AW26 Karu Core Tech Packs">
+              <img src="asset-images/aw26%20core%20tech%20pack%20cover.png" data-fallback-label="A/W '26 KARU TECH PACKS" data-fallback-sub="Core Knitwear & Tailored Specs" alt="Karu (Core) Tech Packs" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
               <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">[ KARU CORE • 01 ]</span>
               <span class="font-mono text-[10px] bg-oxblood text-cream-ivory px-2.5 py-0.5 rounded-pill font-semibold self-end z-10">TECH PACKS PDF</span>
             </div>
@@ -994,7 +964,7 @@
 
           <!-- Box 2 -->
           <div onclick="openPdfDocument('House of Agam A/W 26: Karu (Core) Mood Boards PDF', 'agam-aw26-karu-moodboards.pdf')" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
-            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam AW26 Karu Core Mood Board Cover">
+            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam AW26 Karu Core Mood Board">
               <img src="asset-images/aw26%20core%20moodboard.png" data-fallback-label="A/W '26 KARU MOOD BOARD" data-fallback-sub="Heavy Natural Fibre Direction" alt="House of Agam A/W 26 Karu Core Mood Board" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
               <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">KARU CORE</span>
               <span class="font-mono text-[10px] bg-oxblood text-cream-ivory px-2.5 py-0.5 rounded-pill font-semibold self-end z-10">MOOD BOARDS PDF</span>
@@ -1010,8 +980,8 @@
 
           <!-- Box 3 -->
           <a href="asset-pdfs/HOA%20aw26%20seasonal%20tp.pdf" target="_blank" rel="noopener noreferrer" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
-            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam AW26 Neelakurinji Tech Packs Cover">
-              <img src="asset-images/neelkurinji%20tech%20pack%20cover.png" data-fallback-label="NEELAKURINJI TECH PACKS" data-fallback-sub="14-Style Tier-1 & Shawl Drape" alt="Neelakurinji Tech Packs Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
+            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam AW26 Neelakurinji Tech Packs">
+              <img src="asset-images/neelkurinji%20tech%20pack%20cover.png" data-fallback-label="NEELAKURINJI TECH PACKS" data-fallback-sub="14-Style Tier-1 & Shawl Drape" alt="Neelakurinji Tech Packs" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
               <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">[ NEELAKURINJI • 03 ]</span>
               <span class="font-mono text-[10px] bg-oxblood text-cream-ivory px-2.5 py-0.5 rounded-pill font-semibold self-end z-10">TECH PACKS PDF</span>
             </div>
@@ -1026,7 +996,7 @@
 
           <!-- Box 4 -->
           <div onclick="openPdfDocument('House of Agam A/W 26: Neelakurinji (Seasonal) Mood Boards PDF', 'agam-aw26-neelakurinji-moodboards.pdf')" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
-            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam AW26 Neelakurinji Mood Board Cover">
+            <div class="asset-slot relative h-52 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Agam AW26 Neelakurinji Mood Board">
               <img src="asset-images/aw26%20seasonal%20mood%20board.jpeg" data-fallback-label="NEELAKURINJI MOOD BOARD" data-fallback-sub="Western Ghats 12-Year Botanical Bloom" alt="House of Agam A/W 26 Neelakurinji Seasonal Mood Board" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
               <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">NEELAKURINJI</span>
               <span class="font-mono text-[10px] bg-oxblood text-cream-ivory px-2.5 py-0.5 rounded-pill font-semibold self-end z-10">MOOD BOARDS PDF</span>
@@ -1062,9 +1032,9 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <!-- PDF 1 -->
           <a href="asset-pdfs/LYLE%20MENS%20LOOKBOOK.pdf" target="_blank" rel="noopener noreferrer" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
-            <div class="asset-slot relative h-56 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Lyle & Scott Brother & Me Lookbook Cover">
-              <img src="asset-images/brother%20and%20me%20lookbook%20cover.jpg" data-fallback-label="BROTHER & ME LOOKBOOK" data-fallback-sub="Menswear & Kidswear Twinning Editorial" alt="Brother & Me Lookbook Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
-              <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">[ COVER IMAGE 01 ]</span>
+            <div class="asset-slot relative h-56 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Lyle & Scott Brother & Me Lookbook">
+              <img src="asset-images/brother%20and%20me%20lookbook%20cover.jpg" data-fallback-label="BROTHER & ME LOOKBOOK" data-fallback-sub="Menswear & Kidswear Twinning Editorial" alt="Brother & Me Lookbook" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
+              <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">[ 01 ]</span>
               <span class="font-mono text-[10px] bg-oxblood text-cream-ivory px-2.5 py-0.5 rounded-pill font-semibold self-end z-10">PDF DOCUMENT</span>
             </div>
             <div class="mt-3.5 pt-2 flex items-center justify-between">
@@ -1078,9 +1048,9 @@
 
           <!-- PDF 2 -->
           <a href="asset-pdfs/Lyle%20mens%20tech%20packs.pdf" target="_blank" rel="noopener noreferrer" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
-            <div class="asset-slot relative h-56 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Lyle & Scott Brother & Me Flat Sketches Cover">
-              <img src="asset-images/brother%20and%20me%20sketches%20cover.png" data-fallback-label="FLAT SKETCHES & CADS" data-fallback-sub="Adult & Boy Knitwear Spec Sheets" alt="Brother & Me Flat Sketches Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
-              <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">[ COVER IMAGE 02 ]</span>
+            <div class="asset-slot relative h-56 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Lyle & Scott Brother & Me Flat Sketches">
+              <img src="asset-images/brother%20and%20me%20sketches%20cover.png" data-fallback-label="FLAT SKETCHES & CADS" data-fallback-sub="Adult & Boy Knitwear Spec Sheets" alt="Brother & Me Flat Sketches" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
+              <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">[ 02 ]</span>
               <span class="font-mono text-[10px] bg-oxblood text-cream-ivory px-2.5 py-0.5 rounded-pill font-semibold self-end z-10">PDF DOCUMENT</span>
             </div>
             <div class="mt-3.5 pt-2 flex items-center justify-between">
@@ -1094,9 +1064,9 @@
 
           <!-- PDF 3 -->
           <a href="asset-pdfs/LYLE%20MENS%20COST%20SHEETS.pdf" target="_blank" rel="noopener noreferrer" class="group cursor-pointer rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between hover:border-oxblood transition">
-            <div class="asset-slot relative h-56 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Lyle & Scott Brother & Me Cost Sheets Cover">
-              <img src="asset-images/brother%20and%20me%20cost%20sheet%20cover.png" data-fallback-label="COST SHEETS & BOM" data-fallback-sub="Yarn Consumption & FOB Margin Breakdown" alt="Brother & Me Cost Sheets Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
-              <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">[ COVER IMAGE 03 ]</span>
+            <div class="asset-slot relative h-56 rounded-[16px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Lyle & Scott Brother & Me Cost Sheets">
+              <img src="asset-images/brother%20and%20me%20cost%20sheet%20cover.png" data-fallback-label="COST SHEETS & BOM" data-fallback-sub="Yarn Consumption & FOB Margin Breakdown" alt="Brother & Me Cost Sheets" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
+              <span class="font-mono text-[10px] bg-cream-surface/90 backdrop-blur-sm px-2.5 py-0.5 rounded-pill text-oxblood font-bold self-start z-10">[ 03 ]</span>
               <span class="font-mono text-[10px] bg-oxblood text-cream-ivory px-2.5 py-0.5 rounded-pill font-semibold self-end z-10">PDF DOCUMENT</span>
             </div>
             <div class="mt-3.5 pt-2 flex items-center justify-between">
@@ -1116,7 +1086,7 @@
          VIEW 3: MERCHANDISE CATEGORY PAGE (#merchandise)
     ====================================================================== -->
     <section id="view-merchandise" class="portfolio-view hidden space-y-7">
-      
+
       <!-- Category Header Bento -->
       <div class="bento-oxblood p-6 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -1169,16 +1139,25 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div class="lg:col-span-7 asset-slot relative h-[320px] sm:h-[380px] rounded-[22px] bg-cream-warm p-6 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Lekka Graphic Tee Hero">
-            <img src="asset-images/lekka%20tee%20front%20and%20back%20mockup.png" data-fallback-label="LEKKA TEE FRONT & BACK MOCKUP" data-fallback-sub="Heavyweight Single Jersey • Front & Back Graphic Placement" alt="Lekka Tee Front and Back Mockup" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+          <div class="lg:col-span-7 rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between gap-3">
+            <div class="asset-slot relative h-[320px] sm:h-[380px] rounded-[18px] bg-cream-warm p-6 flex flex-col justify-between text-center overflow-hidden" data-slot-name="Lekka Graphic Tee Hero">
+              <img src="asset-images/lekka%20tee%20front%20and%20back%20mockup.png" data-fallback-label="LEKKA TEE FRONT & BACK MOCKUP" data-fallback-sub="Heavyweight Single Jersey • Front & Back Graphic Placement" alt="Lekka Tee Front and Back Mockup" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-espresso px-1">Mockup</p>
           </div>
 
           <div class="lg:col-span-5 flex flex-col justify-between gap-4">
-            <div class="asset-slot dark-slot relative h-32 sm:h-36 rounded-[20px] bg-[#161215] p-3 flex flex-col justify-between text-center overflow-hidden border-solid border-oxblood/30" data-slot-name="Lekka Artwork & Print Detail">
-              <img src="asset-images/lekka%20logo.png" data-fallback-theme="dark" data-fallback-label="LEKKA BRAND LOGO" data-fallback-sub="Custom Typography & Brand Identity Emblem" alt="Lekka Brand Logo" class="absolute inset-0 w-full h-full object-contain p-2 z-0" />
+            <div class="rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-3.5 flex flex-col justify-between gap-2.5">
+              <div class="asset-slot dark-slot relative h-32 sm:h-36 rounded-[18px] bg-[#161215] p-3 flex flex-col justify-between text-center overflow-hidden border-solid border-oxblood/30" data-slot-name="Lekka Artwork & Print Detail">
+                <img src="asset-images/lekka%20logo.png" data-fallback-theme="dark" data-fallback-label="LEKKA BRAND LOGO" data-fallback-sub="Custom Typography & Brand Identity Emblem" alt="Lekka Brand Logo" class="absolute inset-0 w-full h-full object-contain p-2 z-0" />
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-espresso px-1">Logo</p>
             </div>
-            <div class="asset-slot dark-slot relative h-48 sm:h-52 rounded-[20px] bg-[#1b081b] p-3 flex flex-col justify-between text-center overflow-hidden border-solid border-oxblood/30" data-slot-name="Lekka Technical Flat CAD">
-              <img src="asset-images/lekka%20tee%20flat%20cad.jpg" data-fallback-theme="dark" data-fallback-label="LEKKA FLAT CAD & PRINT PLACEMENT" data-fallback-sub="Production Ready Front & Back Vector Tech Sheet" alt="Lekka Tee Flat CAD" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+            <div class="rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-3.5 flex flex-col justify-between gap-2.5">
+              <div class="asset-slot dark-slot relative h-48 sm:h-52 rounded-[18px] bg-[#1b081b] p-3 flex flex-col justify-between text-center overflow-hidden border-solid border-oxblood/30" data-slot-name="Lekka Technical Flat CAD">
+                <img src="asset-images/lekka%20tee%20flat%20cad.jpg" data-fallback-theme="dark" data-fallback-label="LEKKA FLAT CAD & PRINT PLACEMENT" data-fallback-sub="Production Ready Front & Back Vector Tech Sheet" alt="Lekka Tee Flat CAD" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-espresso px-1">Flat Lay</p>
             </div>
           </div>
         </div>
@@ -1205,11 +1184,11 @@
 
         <!-- Instagram Post Carousel + 2 Story Frames Layout -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
-          
+
           <!-- Left 5 Cols: Floating Instagram Carousel Post Frame -->
           <div class="lg:col-span-5 flex flex-col items-center">
             <div class="w-full max-w-[360px] bg-white text-neutral-900 rounded-[24px] shadow-[0_22px_50px_rgba(35,18,19,0.28)] border border-oxblood/15 overflow-hidden transform hover:-translate-y-1.5 transition-transform duration-300">
-              
+
               <!-- Post Header -->
               <div class="px-3.5 py-3 flex items-center justify-between border-b border-neutral-100">
                 <a href="https://www.instagram.com/lekkaofficial/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 group">
@@ -1227,7 +1206,7 @@
               <!-- Carousel Viewport (1:1 Square Frame) -->
               <div class="relative w-full aspect-square bg-cream-warm overflow-hidden select-none">
                 <div id="lekka-carousel-track" class="flex w-full h-full transition-transform duration-500 ease-out">
-                  
+
                   <!-- Slide 1 -->
                   <div class="asset-slot relative w-full h-full shrink-0 p-4 flex flex-col justify-between text-center bg-cream-warm overflow-hidden" data-slot-name="Lekka IG Carousel Slide 01">
                     <img src="asset-images/lekka%20carousel%201.jpeg" data-fallback-label="LEKKA CAROUSEL • SLIDE 01" data-fallback-sub="Instagram Carousel Visual 01" alt="Lekka Carousel Slide 01" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
@@ -1303,7 +1282,7 @@
 
           <!-- Right 7 Cols: Two 9:16 Vertical Instagram Story Frames -->
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            
+
             <!-- Story Frame 01 -->
             <div class="mx-auto w-full max-w-[265px] aspect-[9/16] rounded-[26px] bg-neutral-900 text-white p-3.5 shadow-[0_20px_44px_rgba(35,18,19,0.32)] border-4 border-espresso flex flex-col justify-between relative overflow-hidden">
               <div class="z-10 space-y-2.5">
@@ -1377,7 +1356,7 @@
          VIEW 4: CV, QUANTIFIABLE IMPACT & TECH PACK VAULT (#cv-specs)
     ====================================================================== -->
     <section id="view-cv-specs" class="portfolio-view hidden space-y-7">
-      
+
       <!-- Header Bento -->
       <div class="bento-oxblood p-6 sm:p-8">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -1404,7 +1383,7 @@
 
       <!-- Experience & Education Bento Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
+
         <!-- Left 7 Cols: Experience Timeline -->
         <div class="lg:col-span-7 bento-card p-6 sm:p-8 space-y-6">
           <div class="border-b border-oxblood/15 pb-4">
@@ -1444,7 +1423,7 @@
 
         <!-- Right 5 Cols: Education, Software & PDF Vault -->
         <div class="lg:col-span-5 space-y-6">
-          
+
           <!-- Education Card -->
           <div class="bento-card p-6 space-y-3">
             <span class="font-mono text-xs font-bold text-oxblood uppercase">EDUCATION</span>
@@ -1468,16 +1447,20 @@
             </div>
           </div>
 
-          <!-- Phase 2 PDF / Lookbook Vault Placeholder -->
+          <!-- PDF / Lookbook Vault -->
           <div class="bento-oxblood p-6 space-y-4">
             <div class="flex items-center justify-between">
-              <span class="font-mono text-xs text-oxblood-muted uppercase">PHASE 2 PDF EMBED VAULT</span>
+              <span class="font-mono text-xs text-oxblood-muted uppercase">ARCHIVE DOCUMENTS</span>
               <span class="w-2 h-2 rounded-full bg-cream-ivory"></span>
             </div>
-            <h3 class="text-lg font-bold text-cream-ivory">Downloadable Lookbooks & Tech Packs</h3>
-            <div class="asset-slot dark-slot rounded-2xl p-4 text-center" data-slot-name="PDF Portfolio & Tech Pack Bundle">
-              <p class="font-mono text-[11px] text-cream-ivory">[ DROP PDF DOCUMENTS IN PHASE 2 ]</p>
-              <p class="text-xs text-oxblood-muted mt-1">1. Official Resume PDF • 2. Master Lookbook PDF • 3. Sample BOM Sheet</p>
+            <h3 class="text-lg font-bold text-cream-ivory">Lookbooks, Tech Packs & Cost Sheets</h3>
+            <div class="asset-slot dark-slot rounded-2xl p-4 text-center space-y-2" data-slot-name="PDF Portfolio & Tech Pack Bundle">
+              <p class="text-xs text-oxblood-muted">Direct access to collection lookbooks, technical flat specs, and garment costing sheets across Streetwear, Contemporary, and Merchandise.</p>
+              <div class="flex flex-wrap justify-center gap-2 pt-1">
+                <a href="asset-pdfs/Agam%20loookbook.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-pill bg-cream-surface text-espresso font-mono text-[11px] font-bold hover:bg-cream-ivory transition">Agam Lookbook ↗</a>
+                <a href="asset-pdfs/LYLE%20MENS%20LOOKBOOK.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-pill bg-cream-surface text-espresso font-mono text-[11px] font-bold hover:bg-cream-ivory transition">Lyle &amp; Scott ↗</a>
+                <a href="asset-pdfs/Lekke%20tee%20lookbook.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-1 rounded-pill bg-cream-surface text-espresso font-mono text-[11px] font-bold hover:bg-cream-ivory transition">Lekka Tee ↗</a>
+              </div>
             </div>
           </div>
         </div>
@@ -1507,7 +1490,7 @@
 
 
     <!-- =====================================================================
-         FOOTER & PHASE 2 INTERACTIVE ASSET PREVIEW CONTROLLER
+         FOOTER
     ====================================================================== -->
     <footer class="mt-12 pt-6 border-t border-oxblood/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espresso/85">
       <div class="flex items-center gap-3">
@@ -1518,11 +1501,7 @@
         </div>
       </div>
 
-      <!-- Phase 2 Interactive Slot Tester Toggle -->
       <div class="flex flex-wrap items-center gap-2.5">
-        <button id="phase2-toggle-btn" onclick="togglePhase2Mode()" class="px-4 py-2 rounded-pill bg-cream-surface text-espresso border border-oxblood/25 font-mono text-[11px] font-semibold hover:bg-oxblood hover:text-cream-ivory transition shadow-sm">
-          ✦ Phase 2: Test Image Drop Mode (OFF)
-        </button>
         <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="px-3.5 py-2 rounded-pill bg-oxblood text-cream-ivory font-mono text-[11px] font-semibold hover:bg-oxblood-dark transition">
           ↑ Top
         </button>
@@ -1530,8 +1509,7 @@
     </footer>
   </div>
 
-  <!-- Hidden File Input for Phase 2 Local Image Previewing -->
-  <input type="file" id="phase2-file-input" accept="image/*" class="hidden" />
+  <!-- MODAL 1: SPECIFICATION / DOCUMENT SHEET -->
   <div id="techpack-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/75 backdrop-blur-sm">
     <div class="bg-cream-surface text-espresso rounded-[28px] max-w-2xl w-full p-6 sm:p-8 border-2 border-oxblood shadow-2xl relative max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-4 pb-4 border-b border-oxblood/15">
@@ -1547,7 +1525,7 @@
       </div>
 
       <div class="mt-6 pt-4 border-t border-oxblood/15 flex flex-wrap items-center justify-between gap-3">
-        <span class="font-mono text-[11px] text-espresso/70">PHASE 2 READY: PDF TECH PACK EMBED SLOT</span>
+        <span class="font-mono text-[11px] text-espresso/70">ARCHIVE SPECIFICATION SHEET</span>
         <button onclick="closeTechPackModal()" class="px-5 py-2.5 rounded-pill bg-oxblood text-cream-ivory font-bold text-xs hover:bg-oxblood-dark transition">
           Close Spec Sheet
         </button>
@@ -1576,11 +1554,11 @@
 
 
   <!-- =====================================================================
-       JAVASCRIPT: SPA ROUTING, AMBIENT CANVAS, TECH SPECS & PHASE 2 TOOLS
+       JAVASCRIPT: SPA ROUTING, AMBIENT CANVAS, FALLBACKS & CAROUSELS
   ====================================================================== -->
   <script>
     // -----------------------------------------------------------------------
-    // 0. GRACEFUL FALLBACK HANDLER FOR LOCAL RELATIVE ASSETS IN PREVIEW SANDBOX
+    // 0. CLEAN FALLBACK HANDLER FOR LOCAL RELATIVE ASSETS IN PREVIEW SANDBOX
     // -----------------------------------------------------------------------
     function initImageFallbacks() {
       document.querySelectorAll('img').forEach(img => {
@@ -1588,8 +1566,8 @@
           if (img.dataset.fallbackApplied === 'true') return;
           img.dataset.fallbackApplied = 'true';
 
-          const label = img.dataset.fallbackLabel || img.alt || 'EDITORIAL ASSET';
-          const sub = img.dataset.fallbackSub || 'Use "Phase 2: Test Image Drop Mode" below to preview local images';
+          const label = img.dataset.fallbackLabel || img.alt || 'ARCHIVE ASSET';
+          const sub = img.dataset.fallbackSub || 'Editorial & Technical Portfolio Visual';
           const isDark = img.dataset.fallbackTheme === 'dark';
 
           const placeholder = document.createElement('div');
@@ -1692,7 +1670,6 @@
         const spacing = 46;
         const parallaxOffset = (scrollY * 0.12) % spacing;
 
-        // Subtle warp & weft textile threads in Oxblood & Cream
         ctx.lineWidth = 1;
         for (let y = -spacing; y < height + spacing; y += spacing) {
           ctx.beginPath();
@@ -1788,20 +1765,20 @@
 
 
     // -----------------------------------------------------------------------
-    // 4. TECH PACK & BOM SPECIFICATION MODAL DATA
+    // 4. DOCUMENT MODAL HANDLER
     // -----------------------------------------------------------------------
     function openPdfDocument(docTitle, fileName) {
-      document.getElementById('modal-tag').textContent = 'PDF DOCUMENT VIEWER • PHASE 2 READY';
+      document.getElementById('modal-tag').textContent = 'ARCHIVE DOCUMENT';
       document.getElementById('modal-title').textContent = docTitle;
 
       document.getElementById('modal-body').innerHTML = `
         <div class="bg-cream-warm/80 rounded-2xl p-5 border border-oxblood/15 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold text-oxblood">FILE SLOT: ${fileName}</span>
-            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-pill bg-oxblood text-cream-ivory">READY TO LINK</span>
+            <span class="font-mono text-xs font-bold text-oxblood">REFERENCE: ${fileName}</span>
+            <span class="font-mono text-[11px] px-2.5 py-0.5 rounded-pill bg-oxblood text-cream-ivory">COLLECTION ARCHIVE</span>
           </div>
           <p class="text-xs sm:text-sm text-espresso/85 leading-relaxed">
-            This dedicated document card is wired for <strong>${docTitle}</strong>. Once you share or drop your PDF file in Phase 2, clicking this card will open and preview the full PDF directly.
+            Specification and mood direction sheet for <strong>${docTitle}</strong>, developed as part of Chahat Aneja's contemporary knitwear and collection architecture work.
           </p>
         </div>
       `;
@@ -1867,7 +1844,6 @@
       `).join('');
     }
 
-    // Close modals on Escape key
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeTechPackModal();
@@ -1877,57 +1853,7 @@
 
 
     // -----------------------------------------------------------------------
-    // 6. PHASE 2 INTERACTIVE ASSET SLOT UPLOAD TESTER
-    // -----------------------------------------------------------------------
-    let phase2ModeActive = false;
-    let activeSlotElement = null;
-
-    function togglePhase2Mode() {
-      phase2ModeActive = !phase2ModeActive;
-      document.body.classList.toggle('phase2-edit-mode', phase2ModeActive);
-
-      const btn = document.getElementById('phase2-toggle-btn');
-      if (phase2ModeActive) {
-        btn.textContent = '✦ Phase 2: Test Image Drop Mode (ON: Click Any Box)';
-        btn.classList.add('bg-oxblood', 'text-cream-ivory');
-        showToast('Phase 2 Preview Active: Click any placeholder frame to test uploading an image.');
-      } else {
-        btn.textContent = '✦ Phase 2: Test Image Drop Mode (OFF)';
-        btn.classList.remove('bg-oxblood', 'text-cream-ivory');
-        showToast('Phase 2 Preview Mode turned off.');
-      }
-    }
-
-    // Attach click handlers to all placeholder slots
-    document.addEventListener('click', (e) => {
-      if (!phase2ModeActive) return;
-      const slot = e.target.closest('.asset-slot');
-      if (slot) {
-        e.stopPropagation();
-        activeSlotElement = slot;
-        document.getElementById('phase2-file-input').click();
-      }
-    });
-
-    document.getElementById('phase2-file-input').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file || !activeSlotElement) return;
-
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        activeSlotElement.style.backgroundImage = `url('${evt.target.result}')`;
-        activeSlotElement.style.backgroundSize = 'cover';
-        activeSlotElement.style.backgroundPosition = 'center';
-        activeSlotElement.style.borderStyle = 'solid';
-        activeSlotElement.querySelectorAll('div.pointer-events-none').forEach(el => el.remove());
-        showToast(`Preview loaded into "${activeSlotElement.dataset.slotName || 'Asset Slot'}"`);
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
-    });
-
-    // -----------------------------------------------------------------------
-    // 7. TOAST NOTIFICATIONS, CLIPBOARD SHARE & CONTACT FORM HANDLERS
+    // 6. TOAST NOTIFICATIONS, CLIPBOARD SHARE & CONTACT FORM HANDLERS
     // -----------------------------------------------------------------------
     let toastTimeout = null;
     function showToast(message) {
@@ -1967,8 +1893,9 @@
       event.target.reset();
     }
 
+
     // -----------------------------------------------------------------------
-    // 8. OVERVIEW COVERS & LEKKA CAROUSEL CONTROLLERS
+    // 7. OVERVIEW SLIDES & LEKKA CAROUSEL CONTROLLERS
     // -----------------------------------------------------------------------
     let overviewCoverIndex = 0;
     let overviewCoverTimer = null;
@@ -2062,7 +1989,7 @@
 
 
     // -----------------------------------------------------------------------
-    // 9. INITIALIZE ON WINDOW LOAD
+    // 8. INITIALIZE ON WINDOW LOAD
     // -----------------------------------------------------------------------
     window.addEventListener('DOMContentLoaded', () => {
       initImageFallbacks();
