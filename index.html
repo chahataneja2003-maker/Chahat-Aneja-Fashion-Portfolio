@@ -296,7 +296,8 @@
       <!-- HERO BENTO CARD (Mirrors top large cream bento card from reference image) -->
       <section class="bento-card p-4 sm:p-6 md:p-7 reveal-item">
         <!-- Main Hero Showcase Frame -->
-        <div class="asset-slot relative w-full h-[360px] sm:h-[460px] md:h-[520px] rounded-[22px] bg-cream-warm flex flex-col justify-between p-4 sm:p-6" data-slot-name="Hero Editorial Campaign Banner (16:9)">
+        <div class="asset-slot relative w-full h-[360px] sm:h-[460px] md:h-[520px] rounded-[22px] bg-cream-warm flex flex-col justify-between p-4 sm:p-6 overflow-hidden" data-slot-name="Hero Editorial Campaign Banner (16:9)">
+          <img src="asset-images/hero portrait.jpg" alt="Hero Editorial Campaign Portrait" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
           
           <!-- Top Status Pill Inside Frame -->
           <div class="flex flex-wrap items-center justify-between gap-2 z-10">
@@ -308,18 +309,11 @@
             </span>
           </div>
 
-          <!-- Center Phase 2 Hero Visual Prompt -->
-          <div class="my-auto text-center max-w-lg mx-auto px-4 z-10 pointer-events-none">
-            <span class="font-mono text-xs uppercase tracking-widest text-oxblood font-semibold">[ PHASE 2 ASSET SLOT 01 ]</span>
-            <p class="text-base sm:text-lg font-bold text-espresso mt-1">Primary Editorial Campaign / Runway Lookbook Hero</p>
-            <p class="text-xs sm:text-sm text-espresso/75 mt-1">Recommended: High-contrast architectural streetwear or luxury knitwear campaign shot (16:9)</p>
-          </div>
-
           <!-- Bottom Inset Cards Inside Hero Frame -->
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-3 z-10">
+          <div class="mt-auto flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-3 z-10">
             <!-- Left Inset Swatch Card -->
-            <div class="asset-slot dark-slot w-full sm:w-48 h-24 sm:h-28 rounded-2xl bg-oxblood text-cream-ivory flex flex-col justify-between shadow-lg relative" data-slot-name="Hero Textile Swatch Inset">
-              <span class="font-mono text-[9px] uppercase tracking-wider text-oxblood-muted p-3 pb-0 z-10">[ SWATCH / FIT ]</span>
+            <div class="asset-slot dark-slot w-full sm:w-48 h-24 sm:h-28 rounded-2xl bg-oxblood text-cream-ivory flex flex-col justify-between shadow-lg relative overflow-hidden" data-slot-name="Hero Textile Swatch Inset">
+              <img src="asset-images/fabric swatch.jpg" alt="Organic Cotton & Linen Blend Pointelle Swatch" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
               <div class="mt-auto px-3 py-2 bg-oxblood/85 backdrop-blur-sm border-t border-cream-ivory/15 z-10">
                 <span class="block text-[10px] font-semibold leading-tight text-cream-ivory">Organic Cotton &amp; Linen Blend Pointelle</span>
               </div>
@@ -382,73 +376,53 @@
             <div id="overview-covers-track" class="flex w-full h-full transition-transform duration-500 ease-out">
               
               <!-- Cover 1: DZ Commune -->
-              <div class="asset-slot w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-warm" data-slot-name="Overview Cover 01: DZ Commune">
-                <div class="w-full flex items-center justify-between">
-                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold">01 / 05 • STREETWEAR</span>
-                  <span class="font-mono text-[10px] text-espresso/75 font-semibold">COVER 01</span>
+              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-warm overflow-hidden" data-slot-name="Overview Cover 01: DZ Commune">
+                <img src="asset-images/dz cover 1 on pg 1.jpg" alt="DZ Commune Collection Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+                <div class="w-full flex items-center justify-between z-10">
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold shadow-sm">01 / 05 • STREETWEAR</span>
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-espresso font-semibold shadow-sm">COVER 01</span>
                 </div>
-                <div class="my-auto">
-                  <span class="font-mono text-[11px] uppercase tracking-widest text-oxblood font-semibold">[ PHASE 2 COVER 01 ]</span>
-                  <h2 class="text-xl font-extrabold text-espresso mt-1">DZ Commune</h2>
-                  <p class="text-xs text-espresso/75 mt-1 max-w-xs mx-auto">Extraterrestrial Perspective Collection Extension Cover Image</p>
-                </div>
-                <span class="font-mono text-[10px] text-oxblood font-semibold">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
+                <span class="font-mono text-[10px] px-3 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-oxblood font-semibold shadow-sm z-10">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
               </div>
 
               <!-- Cover 2: Ware11 -->
-              <div class="asset-slot w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-surface" data-slot-name="Overview Cover 02: Ware11">
-                <div class="w-full flex items-center justify-between">
-                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold">02 / 05 • STREETWEAR</span>
-                  <span class="font-mono text-[10px] text-espresso/75 font-semibold">COVER 02</span>
+              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-surface overflow-hidden" data-slot-name="Overview Cover 02: Ware11">
+                <img src="asset-images/ware11 cover 2 pg1.jpg" alt="Ware11 Formula 1 Capsule Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+                <div class="w-full flex items-center justify-between z-10">
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold shadow-sm">02 / 05 • STREETWEAR</span>
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-espresso font-semibold shadow-sm">COVER 02</span>
                 </div>
-                <div class="my-auto">
-                  <span class="font-mono text-[11px] uppercase tracking-widest text-oxblood font-semibold">[ PHASE 2 COVER 02 ]</span>
-                  <h2 class="text-xl font-extrabold text-espresso mt-1">Ware11</h2>
-                  <p class="text-xs text-espresso/75 mt-1 max-w-xs mx-auto">Formula 1 5-Driver Tee Capsule Cover Image</p>
-                </div>
-                <span class="font-mono text-[10px] text-oxblood font-semibold">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
+                <span class="font-mono text-[10px] px-3 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-oxblood font-semibold shadow-sm z-10">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
               </div>
 
               <!-- Cover 3: House of Agam -->
-              <div class="asset-slot w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-warm" data-slot-name="Overview Cover 03: House of Agam">
-                <div class="w-full flex items-center justify-between">
-                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold">03 / 05 • CONTEMPORARY</span>
-                  <span class="font-mono text-[10px] text-espresso/75 font-semibold">COVER 03</span>
+              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-warm overflow-hidden" data-slot-name="Overview Cover 03: House of Agam">
+                <img src="asset-images/agam cover 3 on pg1.jpg" alt="House of Agam Collections Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+                <div class="w-full flex items-center justify-between z-10">
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold shadow-sm">03 / 05 • CONTEMPORARY</span>
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-espresso font-semibold shadow-sm">COVER 03</span>
                 </div>
-                <div class="my-auto">
-                  <span class="font-mono text-[11px] uppercase tracking-widest text-oxblood font-semibold">[ PHASE 2 COVER 03 ]</span>
-                  <h2 class="text-xl font-extrabold text-espresso mt-1">House of Agam</h2>
-                  <p class="text-xs text-espresso/75 mt-1 max-w-xs mx-auto">Karu, Olai &amp; Neelakurinji Collections Cover Image</p>
-                </div>
-                <span class="font-mono text-[10px] text-oxblood font-semibold">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
+                <span class="font-mono text-[10px] px-3 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-oxblood font-semibold shadow-sm z-10">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
               </div>
 
               <!-- Cover 4: Lyle & Scott -->
-              <div class="asset-slot w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-surface" data-slot-name="Overview Cover 04: Lyle & Scott">
-                <div class="w-full flex items-center justify-between">
-                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold">04 / 05 • CONTEMPORARY</span>
-                  <span class="font-mono text-[10px] text-espresso/75 font-semibold">COVER 04</span>
+              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-surface overflow-hidden" data-slot-name="Overview Cover 04: Lyle & Scott">
+                <img src="asset-images/lyle cover 4 on pg 1.jpg" alt="Lyle & Scott Collections Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+                <div class="w-full flex items-center justify-between z-10">
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold shadow-sm">04 / 05 • CONTEMPORARY</span>
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-espresso font-semibold shadow-sm">COVER 04</span>
                 </div>
-                <div class="my-auto">
-                  <span class="font-mono text-[11px] uppercase tracking-widest text-oxblood font-semibold">[ PHASE 2 COVER 04 ]</span>
-                  <h2 class="text-xl font-extrabold text-espresso mt-1">Lyle &amp; Scott</h2>
-                  <p class="text-xs text-espresso/75 mt-1 max-w-xs mx-auto">Brother &amp; Me + 5 Elements of Life Cover Image</p>
-                </div>
-                <span class="font-mono text-[10px] text-oxblood font-semibold">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
+                <span class="font-mono text-[10px] px-3 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-oxblood font-semibold shadow-sm z-10">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
               </div>
 
               <!-- Cover 5: Lekka -->
-              <div class="asset-slot w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-warm" data-slot-name="Overview Cover 05: Lekka">
-                <div class="w-full flex items-center justify-between">
-                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold">05 / 05 • MERCHANDISE</span>
-                  <span class="font-mono text-[10px] text-espresso/75 font-semibold">COVER 05</span>
+              <div class="asset-slot relative w-full h-full shrink-0 p-6 flex flex-col items-center justify-between text-center bg-cream-warm overflow-hidden" data-slot-name="Overview Cover 05: Lekka">
+                <img src="asset-images/lekka cover 5 pg 1.jpeg" alt="Lekka Merchandise Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+                <div class="w-full flex items-center justify-between z-10">
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-oxblood text-cream-ivory font-bold shadow-sm">05 / 05 • MERCHANDISE</span>
+                  <span class="font-mono text-[10px] px-2.5 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-espresso font-semibold shadow-sm">COVER 05</span>
                 </div>
-                <div class="my-auto">
-                  <span class="font-mono text-[11px] uppercase tracking-widest text-oxblood font-semibold">[ PHASE 2 COVER 05 ]</span>
-                  <h2 class="text-xl font-extrabold text-espresso mt-1">Lekka</h2>
-                  <p class="text-xs text-espresso/75 mt-1 max-w-xs mx-auto">Team Lekka Brand Identity Tee Cover Image</p>
-                </div>
-                <span class="font-mono text-[10px] text-oxblood font-semibold">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
+                <span class="font-mono text-[10px] px-3 py-1 rounded-pill bg-cream-surface/90 backdrop-blur-sm text-oxblood font-semibold shadow-sm z-10">CLICK ARROW OR DOTS TO PREVIEW ALL 5</span>
               </div>
             </div>
 
@@ -592,9 +566,8 @@
                 <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">CATEGORY 01</span>
                 <span class="font-mono text-xs text-espresso/70">2 CAPSULES • 6 TEES</span>
               </div>
-              <div class="asset-slot h-48 rounded-[20px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center" data-slot-name="Streetwear Category Cover">
-                <span class="font-mono text-[10px] text-oxblood font-semibold">[ STREETWEAR COVER ]</span>
-                <span class="text-xs font-bold text-espresso mt-1">DZ Commune & Ware11 5-Driver F1</span>
+              <div class="asset-slot relative h-48 rounded-[20px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center overflow-hidden" data-slot-name="Streetwear Category Cover">
+                <img src="asset-images/STREETWEAR COVER.png" alt="Streetwear Category Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
               </div>
               <h3 class="text-xl font-extrabold text-espresso group-hover:text-oxblood transition-colors">Streetwear</h3>
               <p class="text-xs sm:text-sm text-espresso/80 mt-1.5 leading-relaxed">
@@ -614,9 +587,8 @@
                 <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">CATEGORY 02</span>
                 <span class="font-mono text-xs text-espresso/70">4 COLLECTIONS • 60+ SKUs</span>
               </div>
-              <div class="asset-slot h-48 rounded-[18px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center" data-slot-name="Contemporary Category Cover">
-                <span class="font-mono text-[10px] text-oxblood font-semibold">[ CONTEMPORARY COVER ]</span>
-                <span class="text-xs font-bold text-espresso mt-1">Luxury Knitwear & Tailored Drape</span>
+              <div class="asset-slot relative h-48 rounded-[18px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center overflow-hidden" data-slot-name="Contemporary Category Cover">
+                <img src="asset-images/CONTEMPRORY COVER.jpg" alt="Contemporary Category Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
               </div>
               <h3 class="text-xl font-extrabold text-espresso group-hover:text-oxblood transition-colors">Contemporary</h3>
               <p class="text-xs sm:text-sm text-espresso/80 mt-1.5 leading-relaxed">
@@ -636,9 +608,8 @@
                 <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">CATEGORY 03</span>
                 <span class="font-mono text-xs text-espresso/70">1 PROJECT • LEKKA</span>
               </div>
-              <div class="asset-slot h-48 rounded-[20px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center" data-slot-name="Merchandise Category Cover">
-                <span class="font-mono text-[10px] text-oxblood font-semibold">[ MERCHANDISE COVER ]</span>
-                <span class="text-xs font-bold text-espresso mt-1">Lekka Custom Graphic Tee</span>
+              <div class="asset-slot relative h-48 rounded-[20px] bg-cream-warm mb-4 flex flex-col items-center justify-center p-4 text-center overflow-hidden" data-slot-name="Merchandise Category Cover">
+                <img src="asset-images/MERCHANDISE COVER.jpg" alt="Merchandise Category Cover" class="absolute inset-0 w-full h-full object-cover object-center z-0 group-hover:scale-105 transition-transform duration-500" />
               </div>
               <h3 class="text-xl font-extrabold text-espresso group-hover:text-oxblood transition-colors">Merchandise</h3>
               <p class="text-xs sm:text-sm text-espresso/80 mt-1.5 leading-relaxed">
@@ -687,74 +658,9 @@
             <h3 class="font-bold text-base text-espresso">CADs & Sampling Execution</h3>
             <p class="text-xs text-espresso/80 mt-2 leading-relaxed">
               Factory-ready Adobe Illustrator flat CADs, stitch-per-inch (SPI) callouts, wash recipes, trim sourcing, and target FOB margin optimization.
-            </p>
-          </div>
-
-          <div class="bg-cream-warm/65 rounded-[22px] p-5 border border-oxblood/10">
-            <div class="font-mono text-xs text-oxblood font-bold mb-2">04 / CREATIVE DIRECTION</div>
-            <h3 class="font-bold text-base text-espresso">Campaign & Drop Strategy</h3>
-            <p class="text-xs text-espresso/80 mt-2 leading-relaxed">
-              End-to-end collection storytelling, lookbook styling, coordinated menswear/womenswear capsules, and Tier-1 Indian retail merchandising.
-            </p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-
-    <!-- =====================================================================
-         VIEW 1: STREETWEAR CATEGORY PAGE (#streetwear)
-    ====================================================================== -->
-    <section id="view-streetwear" class="portfolio-view hidden space-y-7">
-      
-      <!-- Breadcrumb & Category Header Bento -->
-      <div class="bento-oxblood p-6 sm:p-8">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <button onclick="navigateTo('overview')" class="inline-flex items-center gap-2 text-xs font-mono text-oxblood-muted hover:text-cream-ivory transition">
-            <span>← BACK TO OVERVIEW</span>
-          </button>
-          <span class="font-mono text-xs px-3 py-1 rounded-pill bg-cream-ivory/15 text-cream-ivory">DIVISION 01 / STREETWEAR</span>
-        </div>
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-          <div class="lg:col-span-8">
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-cream-ivory">Streetwear & Subculture Capsules</h1>
-            <p class="text-sm sm:text-base text-oxblood-muted mt-3 max-w-2xl leading-relaxed">
-              Two signature streetwear capsules: a mock extension graphic tee designed for DZ Commune inspired by their current philosophy and extraterrestrial theme, alongside the Ware11 Formula 1-inspired collection of 5 graphic T-shirts dedicated to 5 iconic drivers.
-            </p>
-          </div>
-          <div class="lg:col-span-4 grid grid-cols-3 gap-2.5">
-            <div class="bg-cream-ivory/10 rounded-2xl p-3 text-center border border-cream-ivory/10">
-              <div class="text-lg sm:text-xl font-extrabold text-cream-ivory">02</div>
-              <div class="text-[10px] font-mono text-oxblood-muted uppercase">Projects</div>
-            </div>
-            <div class="bg-cream-ivory/10 rounded-2xl p-3 text-center border border-cream-ivory/10">
-              <div class="text-lg sm:text-xl font-extrabold text-cream-ivory">06</div>
-              <div class="text-[10px] font-mono text-oxblood-muted uppercase">Graphic Tees</div>
-            </div>
-            <div class="bg-cream-ivory/10 rounded-2xl p-3 text-center border border-cream-ivory/10">
-              <div class="text-lg sm:text-xl font-extrabold text-cream-ivory">05</div>
-              <div class="text-[10px] font-mono text-oxblood-muted uppercase">F1 Drivers</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PROJECT 1.1: DZ COMMUNE — MOCK EXTENSION GRAPHIC TEE -->
-      <article class="bento-card p-6 sm:p-8 space-y-6">
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-oxblood/15">
-          <div>
-            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-              <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">PROJECT 1.1 • COLLECTION EXTENSION</span>
-              <span class="font-mono text-xs text-oxblood font-semibold">CONCEPT GRAPHIC TEE</span>
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso">DZ Commune: Extraterrestrial Perspective Graphic Tee</h2>
-            <p class="text-xs sm:text-sm text-espresso/80 mt-1.5 max-w-3xl leading-relaxed">
-              A graphic T-shirt designed as an extension of DZ Commune's existing collection, inspired by its philosophy of individuality, self-expression, and viewing the human experience through an extraterrestrial perspective.
-            </p>
-          </div>
-          <button onclick="openPdfDocument('DZ Commune: Extraterrestrial Perspective Lookbook PDF', 'dz-commune-lookbook.pdf')" class="self-start lg:self-auto px-5 py-3 rounded-pill bg-oxblood text-cream-ivory text-xs sm:text-sm font-bold hover:bg-oxblood-dark transition shadow-md shrink-0">
+          <a href="assets/dzcommune lookbook.pdf" target="_blank" rel="noopener noreferrer" class="self-start lg:self-auto px-5 py-3 rounded-pill bg-oxblood text-cream-ivory text-xs sm:text-sm font-bold hover:bg-oxblood-dark transition shadow-md shrink-0 inline-flex items-center gap-1">
             Explore Lookbook →
-          </button>
+          </a>
         </div>
 
         <!-- 4-Box Layout: 1. Lookbook (PDF + Cover Image), 2. Embroidery Mockup, 3. Collar & Fabric Close-Up, 4. Flat Sketch -->
@@ -778,33 +684,92 @@
                 <h3 class="text-sm font-extrabold text-espresso">01. Collection Lookbook</h3>
                 <p class="font-mono text-[11px] text-espresso/70">PDF Lookbook + Cover Visual</p>
               </div>
-              <button onclick="openPdfDocument('DZ Commune: Extraterrestrial Perspective Lookbook PDF', 'dz-commune-lookbook.pdf')" class="px-4 py-2 rounded-pill bg-oxblood text-cream-ivory text-xs font-bold hover:bg-oxblood-dark transition shadow-sm shrink-0">
+              <a href="assets/dzcommune lookbook.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-pill bg-oxblood text-cream-ivory text-xs font-bold hover:bg-oxblood-dark transition shadow-sm shrink-0 inline-flex items-center gap-1">
                 Open Lookbook PDF ↗
-              </button>
+              </a>
             </div>
           </div>
 
           <!-- Right 3 Image Boxes -->
           <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <!-- Box 2: Embroidery Mockup -->
-            <div class="asset-slot h-44 sm:h-48 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="DZ Commune Embroidery Mockup">
-              <span class="font-mono text-[10px] text-oxblood font-bold">[ 02 • EMBROIDERY MOCKUP ]</span>
-              <p class="text-xs font-bold text-espresso my-auto">Front Embroidery &amp; Contrast Sleeve Star Detailing Mockup</p>
-              <span class="font-mono text-[9px] text-espresso/70">IMAGE SLOT</span>
+            <div class="asset-slot relative h-44 sm:h-48 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="DZ Commune Embroidery Mockup">
+              <img src="asset-images/dz chest emb.png" alt="DZ Commune Embroidery Mockup" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
             </div>
 
             <!-- Box 3: Collar and Fabric Close-Up -->
-            <div class="asset-slot h-44 sm:h-48 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="DZ Commune Collar & Fabric Close-Up">
-              <span class="font-mono text-[10px] text-oxblood font-bold">[ 03 • COLLAR &amp; FABRIC ]</span>
-              <p class="text-xs font-bold text-espresso my-auto">Collar Rib &amp; Double Jersey / Bleached Denim Colour-Block Macro</p>
-              <span class="font-mono text-[9px] text-espresso/70">CLOSE-UP IMAGE SLOT</span>
+            <div class="asset-slot relative h-44 sm:h-48 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="DZ Commune Collar & Fabric Close-Up">
+              <img src="asset-images/dz closeup.png" alt="DZ Commune Collar and Fabric Close-Up" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
             </div>
 
             <!-- Box 4: Flat Sketch -->
-            <div class="sm:col-span-2 asset-slot h-44 sm:h-48 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center" data-slot-name="DZ Commune Flat Sketch">
-              <span class="font-mono text-[10px] text-oxblood font-bold">[ 04 • FLAT SKETCH ]</span>
-              <p class="text-xs sm:text-sm font-bold text-espresso my-auto">Front &amp; Back Technical Flat Sketch with Colour-Blocking &amp; Embroidery Placement</p>
-              <span class="font-mono text-[10px] text-espresso/70">VECTOR FLAT SKETCH IMAGE SLOT</span>
+            <div class="sm:col-span-2 asset-slot relative h-44 sm:h-48 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="DZ Commune Flat Sketch">
+              <img src="asset-images/dz flat sketch.png" alt="DZ Commune Technical Flat Sketch" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 1.1: DZ COMMUNE — MOCK EXTENSION GRAPHIC TEE -->
+      <article class="bento-card p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-oxblood/15">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="font-mono text-xs font-bold px-3 py-1 rounded-pill bg-oxblood text-cream-ivory">PROJECT 1.1 • COLLECTION EXTENSION</span>
+              <span class="font-mono text-xs text-oxblood font-semibold">CONCEPT GRAPHIC TEE</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso">DZ Commune: Extraterrestrial Perspective Graphic Tee</h2>
+            <p class="text-xs sm:text-sm text-espresso/80 mt-1.5 max-w-3xl leading-relaxed">
+              A graphic T-shirt designed as an extension of DZ Commune's existing collection, inspired by its philosophy of individuality, self-expression, and viewing the human experience through an extraterrestrial perspective.
+            </p>
+          </div>
+          <a href="dzcommune lookbook.pdf" target="_blank" rel="noopener noreferrer" class="self-start lg:self-auto px-5 py-3 rounded-pill bg-oxblood text-cream-ivory text-xs sm:text-sm font-bold hover:bg-oxblood-dark transition shadow-md shrink-0 inline-flex items-center gap-1">
+            Explore Lookbook →
+          </a>
+        </div>
+
+        <!-- 4-Box Layout: 1. Lookbook (PDF + Cover Image), 2. Embroidery Mockup, 3. Collar & Fabric Close-Up, 4. Flat Sketch -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Box 1: Lookbook (PDF with Cover Image Slot + PDF Button) -->
+          <div class="lg:col-span-6 rounded-[22px] bg-cream-warm/75 border border-oxblood/15 p-4 flex flex-col justify-between">
+            <div class="asset-slot h-[290px] sm:h-[340px] rounded-[18px] bg-cream-warm p-5 flex flex-col justify-between text-center" data-slot-name="DZ Commune Lookbook Cover">
+              <div class="flex justify-between items-center">
+                <span class="font-mono text-[10px] bg-cream-surface px-3 py-1 rounded-pill border border-oxblood/20 font-semibold text-espresso">01 • LOOKBOOK PDF</span>
+                <span class="font-mono text-[10px] text-oxblood font-bold">COVER IMAGE SLOT</span>
+              </div>
+              <div class="my-auto">
+                <p class="font-mono text-xs text-oxblood font-bold">[ PHASE 2 UPLOAD: DZ COMMUNE LOOKBOOK COVER ]</p>
+                <p class="text-sm font-bold text-espresso mt-1">DZ Commune Collection Lookbook</p>
+                <p class="text-xs text-espresso/70 mt-1">Upload cover image &amp; attach PDF file in Phase 2</p>
+              </div>
+              <span class="font-mono text-[10px] text-espresso/70">EXTRATERRESTRIAL PERSPECTIVE CAPSULE</span>
+            </div>
+            <div class="mt-3.5 pt-2 flex items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-extrabold text-espresso">01. Collection Lookbook</h3>
+                <p class="font-mono text-[11px] text-espresso/70">PDF Lookbook + Cover Visual</p>
+              </div>
+              <a href="dzcommune lookbook.pdf" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-pill bg-oxblood text-cream-ivory text-xs font-bold hover:bg-oxblood-dark transition shadow-sm shrink-0 inline-flex items-center gap-1">
+                Open Lookbook PDF ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Right 3 Image Boxes -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Box 2: Embroidery Mockup -->
+            <div class="asset-slot relative h-44 sm:h-48 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="DZ Commune Embroidery Mockup">
+              <img src="dz chest emb.png" alt="DZ Commune Embroidery Mockup" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+            </div>
+
+            <!-- Box 3: Collar and Fabric Close-Up -->
+            <div class="asset-slot relative h-44 sm:h-48 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="DZ Commune Collar & Fabric Close-Up">
+              <img src="dz closeup.png" alt="DZ Commune Collar and Fabric Close-Up" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
+            </div>
+
+            <!-- Box 4: Flat Sketch -->
+            <div class="sm:col-span-2 asset-slot relative h-44 sm:h-48 rounded-[20px] bg-cream-warm p-4 flex flex-col justify-between text-center overflow-hidden" data-slot-name="DZ Commune Flat Sketch">
+              <img src="dz flat sketch.png" alt="DZ Commune Technical Flat Sketch" class="absolute inset-0 w-full h-full object-cover object-center z-0" />
             </div>
           </div>
         </div>
